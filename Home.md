@@ -6,4 +6,41 @@
 
 <h1 align="center" >Welcome to our public Wiki</h1>
 
-<h2 align="center" >This is currently under construction</h2>
+Yosemite Crew is an open-source operating system designed for animal health industry. At its core is a free, fully customizable Practice Management System (PMS) that unifies pet care operations, bringing together pet owners, veterinary clinics, and developers into one innovative ecosystem.  Yosemite Crew is a product of DuneXploration UG (haftungsbeschränkt) and SOC2 TYPE 1, ISO 27001:2022, GDPR compliant. Whether you’re an engineer, designer, marketer, or sales strategist, this is the place to **contribute your expertise** and help strengthen the collective knowledge of our community.
+
+---
+
+## 💡 What You’ll Find Here
+
+Our wiki brings together key insights and best practices across four main areas:
+
+### 🧠 Technical
+Share tutorials, code snippets, API documentation, architectural patterns, and engineering principles that make Yosemite Crew projects thrive.
+
+### 💬 Sales
+Add playbooks, outreach strategies, customer stories, or frameworks that help our teams connect and grow effectively.
+
+### 🎨 Design
+Document UX principles, visual guidelines, and design systems or showcase creative workflows that inspire others.
+
+### 🚀 Marketing
+Contribute to messaging frameworks, brand positioning insights, campaign examples, and performance learnings that help our story reach the right audiences.
+
+---
+
+## 🤝 How to Contribute
+
+1. Visit the [Yosemite Crew Wiki](https://github.com/YosemiteCrew/Yosemite-Crew/wiki)
+2. Browse existing topics or start a new page
+3. Share what you know big or small contributions all matter
+4. Keep things clear, respectful, and collaborative
+
+We believe **knowledge grows when shared**. Let’s build a resource that benefits everyone who’s part of Yosemite Crew’s journey — and those who will join in the future.
+
+---
+
+## 🌟 Join the Conversation
+
+Have ideas, feedback, or questions?  
+Start a discussion on GitHub Issues or reach out on our community channels.  
+Together, we can make this wiki an evolving hub of innovation and creativity.
