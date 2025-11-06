@@ -24,7 +24,7 @@ Document UX principles, visual guidelines, and design systems or showcase creati
 ### 🚀 Marketing
 Contribute to messaging frameworks, country overview, brand positioning insights, campaign examples, and performance learnings that help our story reach the right audiences.
 
-<img width="1024" height="576" alt="image" src="https://github.com/user-attachments/assets/effca1c5-2ec8-4bb2-93c9-cf3286235a9a" />
+<img width="1024" height="768" alt="image" src="https://github.com/user-attachments/assets/effca1c5-2ec8-4bb2-93c9-cf3286235a9a" />
 
 
 1. [UK Market Overview](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/UK-Market-overiew)
