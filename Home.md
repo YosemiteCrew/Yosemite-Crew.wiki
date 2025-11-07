@@ -38,7 +38,7 @@ Contribute to messaging frameworks, country overview, brand positioning insights
 3. Share what you know big or small contributions all matter
 4. Keep things clear, respectful, and collaborative
 
-We believe **knowledge grows when shared**. Let’s build a resource that benefits everyone who’s part of Yosemite Crew’s journey — and those who will join in the future.
+We believe **knowledge grows when shared**. Let’s build a resource that benefits everyone who’s part of Yosemite Crew’s journey and those who will join in the future.
 
 
 ## 🌟 Join the Conversation
