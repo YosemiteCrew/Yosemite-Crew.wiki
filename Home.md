@@ -20,7 +20,7 @@ Add playbooks, outreach strategies, customer stories, or frameworks that help ou
 
 1. [Sales playbook](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Sales-playbook)
 2. [Short call script](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Short-call-script)
-3. [Long call script](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Long-call-script
+3. [Long call script](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Long-call-script)
 
 ### 🎨 Design
 Document UX principles, visual guidelines, and design systems or showcase creative workflows that inspire others.
