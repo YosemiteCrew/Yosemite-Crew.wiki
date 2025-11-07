@@ -43,6 +43,6 @@ We believe **knowledge grows when shared**. Let’s build a resource that benefi
 
 ## 🌟 Join the Conversation
 
-Have ideas, feedback, or questions?  
-Start a discussion on [Github](https://github.com/YosemiteCrew/Yosemite-Crew/discussions)  or reach out on [Discord](https://discord.com/invite/yosemitecrew).  
-Together, we can make this wiki an evolving hub of innovation and creativity.
+- Have ideas, feedback, or questions?  
+- Start a discussion on [Github](https://github.com/YosemiteCrew/Yosemite-Crew/discussions)  or reach out on [Discord](https://discord.com/invite/yosemitecrew).  
+- Together, we can make this wiki an evolving hub of innovation and creativity.
