@@ -18,6 +18,9 @@ Share tutorials, code snippets, API documentation, architectural patterns, and e
 ### 💬 Sales
 Add playbooks, outreach strategies, customer stories, or frameworks that help our teams connect and grow effectively.
 
+1. [Sales playbook](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Sales-playbook)
+2. [Short call script](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Short-call-script)
+
 ### 🎨 Design
 Document UX principles, visual guidelines, and design systems or showcase creative workflows that inspire others.
 
