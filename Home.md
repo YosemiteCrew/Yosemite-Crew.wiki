@@ -23,7 +23,8 @@ Add playbooks, outreach strategies, customer stories, or frameworks that help ou
 3. [Long call script](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Long-call-script)
 4. [Discovery & Qualifying questions](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Discovery-&-Qualifying-Questions)
 5. [Objection handling script library](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Objection-handling-script-library)
-5. [Email templates](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Email-templates)
+6. [Email templates](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Email-templates)
+7. [7‐Day Going Live Execution Checklist](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/7%E2%80%90Day-Going-Live-Execution-Checklist)
 
 ### 🎨 Design
 Document UX principles, visual guidelines, and design systems or showcase creative workflows that inspire others.
