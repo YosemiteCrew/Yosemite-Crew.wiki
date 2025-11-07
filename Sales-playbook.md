@@ -1,8 +1,4 @@
-Yosemite Crew is a Pet Management Software (PMS) platform that unifies every segment of
-animal health from veterinary clinics and pet hospitals to groomers, trainers, boarders, and
-daycares under a single, intuitive system.
-Unlike traditional PMS tools that focus only on hospitals, Yosemite Crew bridges the entire pet care
-continuum including service providers and pet owners through:
+Yosemite Crew is a practice management system (PMS) that unifies every segment of animal health from veterinary clinics and pet hospitals to groomers, trainers, boarders, and daycares under a single, intuitive system. Unlike traditional PMS tools that focus only on hospitals, Yosemite Crew bridges the entire pet care continuum including service providers and pet owners through:
 1. A practice-side dashboard (B2B) for operations & management.
 2. A consumer mobile app (B2C) for pet parents to book, track, and engage.
 3. An open platform (Developer vertical) enabling 3rd-party innovation.
