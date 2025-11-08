@@ -114,11 +114,7 @@ Tertiary driver: Client experience ("want to offer online booking like corporate
 
 - Publications: Veterinary trade magazines (VET Times, Practice Management, VIN), industry forums  
 Conferences: Regional veterinary association meetings, AVMA conventions, small local CPD events
-
-# Small Independent Veterinary Practice Owner Profile
-
-![](images/10749e9bff775cf75117fe063bc01461728cbdea9d9c617b021334a56c4a7aff.jpg)  
-Made with 乡Napkin
+<img width="613" height="662" alt="Screenshot 2025-11-08 at 19 09 38" src="https://github.com/user-attachments/assets/b8c1b5a0-97cc-4264-9fdf-52b7ccaa88a9" />
 
 # FUNNEL 1: SOLO/SMALL INDEPENDENT PRACTICE (4-8 Week Cycle)
 
@@ -247,7 +243,6 @@ Quarterly success manager check-ins
 Feature adoption:  $70\%+$  
 - Upsell rate: 20-30%  
 Monthly churn:  $< 5\%$  
-Net Revenue Retention: 110-120%
+Net Reve
 
-![](images/052f8bcbde784e20b997be6a83a7b7b079b3972564e715a4d30c6c440c292194.jpg)  
-Sales Funnel for Solo/Small Independent Practice
+<img width="657" height="556" alt="Screenshot 2025-11-08 at 19 10 07" src="https://github.com/user-attachments/assets/561cc5f5-81b9-42a4-a31a-1035bc2e3a14" />
