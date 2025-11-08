@@ -2,7 +2,7 @@
 
 Script 1- Casual & Relatable (7–10 min)
 
-Intro & Rapport (1–2 min): Hey [Owner Name], this is Christine from Yosemite Crew. We help pet businesses like yours simplify daily operations, bookings, client communication, vaccination reminders, and digital waivers so you can spend more time with pets and less on paperwork. Mind if I ask how you’re currently managing things at [Business Name]?
+Intro & Rapport (1–2 min): Hey [Owner Name], this is XXXX from Yosemite Crew. We help pet businesses like yours simplify daily operations, bookings, client communication, vaccination reminders, and digital waivers so you can spend more time with pets and less on paperwork. Mind if I ask how you’re currently managing things at [Business Name]?
 
 Discovery & Conversation (4–5 min): How do you usually keep track of bookings and client info?
 Which parts of running your business take the most time or feel stressful?
@@ -17,7 +17,7 @@ From what you’ve shared, Yosemite Crew could really lighten your workload. How
 
 Script 2- Storytelling Style (7–10 min)
 
-Intro & Rapport (1–2 min): Hi [Owner Name], I’m Christine from Yosemite Crew. Many pet business owners tell me admin work mainly bookings, reminders and client communication takes more time than actually enjoying pets. We help manage all of that in one platform so you can focus on what you love. Does that sound familiar?
+Intro & Rapport (1–2 min): Hi [Owner Name], I’m XXXX from Yosemite Crew. Many pet business owners tell me admin work mainly bookings, reminders and client communication takes more time than actually enjoying pets. We help manage all of that in one platform so you can focus on what you love. Does that sound familiar?
 
 Discovery & Conversation (4–5 min):
 How are you currently tracking bookings and client records?
@@ -34,7 +34,7 @@ I think Yosemite Crew could reduce a lot of admin work for you. Would you like t
 
 Script 3- Curious & Friendly (7–10 min)
 
-Intro & Rapport (1–2 min): Hey [Owner Name], Christine here from Yosemite Crew. We make managing bookings, client communication, reminders, and digital waivers simple for pet businesses. I love chatting with owners about their day-to-day. Mind if I ask a few questions?
+Intro & Rapport (1–2 min): Hey [Owner Name], XXXX here from Yosemite Crew. We make managing bookings, client communication, reminders, and digital waivers simple for pet businesses. I love chatting with owners about their day-to-day. Mind if I ask a few questions?
 
 Discovery & Conversation (4–5 min):
 How do you track bookings and client info today?
@@ -51,7 +51,7 @@ It seems like Yosemite Crew could really simplify your workflow. Want to check i
 
 Script 4- Lighthearted & Relatable (7–10 min)
 
-Intro & Rapport (1–2 min): Hi [Owner Name], it’s Christine from Yosemite Crew. Do you ever feel like paperwork takes more time than playing with pets? That’s exactly where we help with managing bookings, reminders, client communication, and billing in one simple platform.
+Intro & Rapport (1–2 min): Hi [Owner Name], it’s XXXX from Yosemite Crew. Do you ever feel like paperwork takes more time than playing with pets? That’s exactly where we help with managing bookings, reminders, client communication, and billing in one simple platform.
 
 Discovery & Conversation (4–5 min):
 How do you currently manage bookings and client info?
@@ -68,7 +68,7 @@ From what you’ve shared, Yosemite Crew could really take some weight off your 
 
 Script 5- Empathetic & Consultative (7–10 min)
 
-Intro & Rapport (1–2 min): Hey [Owner Name], this is Christine from Yosemite Crew. Running a pet business can be chaotic, even though it’s rewarding. We help by managing bookings, client communication, reminders, and digital waivers in one platform, so you can focus on pets, not admin. Can I ask how you’re handling things day-to-day?
+Intro & Rapport (1–2 min): Hey [Owner Name], this is XXXX from Yosemite Crew. Running a pet business can be chaotic, even though it’s rewarding. We help by managing bookings, client communication, reminders, and digital waivers in one platform, so you can focus on pets, not admin. Can I ask how you’re handling things day-to-day?
 
 Discovery & Conversation (4–5 min):
 How do you manage bookings and client records?
