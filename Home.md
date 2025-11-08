@@ -36,6 +36,7 @@ Contribute to messaging frameworks, country overview, brand positioning insights
 
 1. [UK Market Overview](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/UK-Market-overiew)
 2. [Social Media overview](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Social-media-overview)
+2. [UK Personas](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/UK-Market-%E2%80%90-Personas)
 
 
 
