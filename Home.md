@@ -15,16 +15,16 @@ Our wiki brings together key insights and best practices across four main areas:
 ### 🧠 Technical
 Share tutorials, code snippets, API documentation, architectural patterns, and engineering principles that make Yosemite Crew projects thrive.
 
-### 💬 Sales
+### 💬 Sales (Update: As of November 2025, the sales led approach is retired since we changed our model. Still we are leaving the files here for anyone that finds it helpful)
 Add playbooks, outreach strategies, customer stories, or frameworks that help our teams connect and grow effectively.
 
-1. [Sales playbook](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Sales-playbook)
-2. [Short call script](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Short-call-script)
-3. [Long call script](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Long-call-script)
-4. [Discovery & Qualifying questions](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Discovery-&-Qualifying-Questions)
-5. [Objection handling script library](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Objection-handling-script-library)
-6. [Email templates](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Email-templates)
-7. [7‐Day Going Live Execution Checklist](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/7%E2%80%90Day-Going-Live-Execution-Checklist)
+1. [Sales playbook - Retired](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Sales-playbook)
+2. [Short call script - Retired](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Short-call-script)
+3. [Long call script - Retired](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Long-call-script)
+4. [Discovery & Qualifying questions - Retired](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Discovery-&-Qualifying-Questions)
+5. [Objection handling script library - Retired](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Objection-handling-script-library)
+6. [Email templates - Retired](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Email-templates)
+7. [7‐Day Going Live Execution Checklist - Retired](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/7%E2%80%90Day-Going-Live-Execution-Checklist)
 
 ### 🎨 Design
 Document UX principles, visual guidelines, and design systems or showcase creative workflows that inspire others.
