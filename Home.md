@@ -8,6 +8,11 @@
 
 Yosemite Crew is an open-source operating system designed for animal health industry. At its core is a free, fully customizable Practice Management System (PMS) that unifies pet care operations, bringing together pet owners, veterinary clinics, and developers into one innovative ecosystem.  Yosemite Crew is a product of DuneXploration UG (haftungsbeschränkt) and SOC2 TYPE 1, ISO 27001:2022, GDPR compliant. Whether you’re an engineer, designer, marketer, or sales strategist, this is the place to **contribute your expertise** and help strengthen the collective knowledge of our community.
 
+## Core
+What makes Yosemite Crew - Yosemite Crew
+[Mission and Growth Council](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Mission-&-Growth-Council)
+
+
 ## 💡 What You’ll Find Here
 
 Our wiki brings together key insights and best practices across four main areas:
