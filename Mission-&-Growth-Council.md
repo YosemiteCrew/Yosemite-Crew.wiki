@@ -18,17 +18,17 @@ Focus:
 - Flag mission drift, ethical risks, and bad incentives
 - Pressure-test major decisions (licensing, partnerships, data use)
 - Concrete actions:
-- Quarterly mission reviews
-- Feedback on roadmap + governance changes
-- Public credibility (“I stand behind this project”)
+a) Quarterly mission reviews
+b) Feedback on roadmap + governance changes
+c) Public credibility (“I stand behind this project”)
 
 Track B: Active Builders & Ambassadors
 Focus:
 - Hands-on help growing the ecosystem
 - Concrete actions:
-- Introductions to clinics, orgs, or companies
-- Speaking, writing, or podcast appearances
-- Reviewing PRs, specs, datasets, or product concepts
-- Helping recruit contributors or partners
+a) Introductions to clinics, orgs, or companies
+b) Speaking, writing, or podcast appearances
+c) Reviewing PRs, specs, datasets, or product concepts
+d) Helping recruit contributors or partners
 
 The important part: activity is encouraged, not mandatory, but visibility is.
