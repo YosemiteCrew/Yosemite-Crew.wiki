@@ -32,3 +32,5 @@ c) Reviewing PRs, specs, datasets, or product concepts
 d) Helping recruit contributors or partners
 
 The important part: activity is encouraged, not mandatory, but visibility is.
+
+Comments are below:
