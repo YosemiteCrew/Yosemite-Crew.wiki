@@ -10,7 +10,8 @@ Yosemite Crew is an open-source operating system designed for animal health indu
 
 ## Core
 What makes Yosemite Crew - Yosemite Crew
-[Mission and Growth Council](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Mission-&-Growth-Council)
+
+1. [Mission and Growth Council](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Mission-&-Growth-Council)
 
 
 ## 💡 What You’ll Find Here
