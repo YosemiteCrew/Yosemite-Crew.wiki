@@ -21,6 +21,12 @@ Our wiki brings together key insights and best practices across four main areas:
 ### 🧠 Technical
 Share tutorials, code snippets, API documentation, architectural patterns, and engineering principles that make Yosemite Crew projects thrive.
 
+1. [Architecture Overview](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Architecture-Overview)
+2. [Getting Started](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Getting-Started)
+3. [Contributing & Governance](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Contributing-and-Governance)
+4. [Architecture Decision Records](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Architecture-Decision-Records)
+5. [Release Process](https://github.com/YosemiteCrew/Yosemite-Crew/wiki/Release-Process)
+
 ### 💬 Sales (Update: As of November 2025, the sales led approach is retired since we changed our model. Still we are leaving the files here for anyone that finds it helpful)
 Add playbooks, outreach strategies, customer stories, or frameworks that help our teams connect and grow effectively.
 
