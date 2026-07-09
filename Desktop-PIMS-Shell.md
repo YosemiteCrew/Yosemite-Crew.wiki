@@ -2,6 +2,18 @@
 
 `apps/desktop` (`@yosemite-crew/desktop`) is an **Electron** shell that wraps the web PIMS with native capabilities — offline sync, controlled-substance compliance, multi-tab, and a hardened security posture. The code under `apps/desktop/src` is canonical.
 
+## Screenshots
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/YosemiteCrew/Yosemite-Crew/main/apps/desktop/resources/screenshots/welcome.png" width="47%" alt="Desktop welcome and sign-in" />
+  <img src="https://raw.githubusercontent.com/YosemiteCrew/Yosemite-Crew/main/apps/desktop/resources/screenshots/dashboard.png" width="47%" alt="Desktop PIMS dashboard" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/YosemiteCrew/Yosemite-Crew/main/apps/desktop/resources/screenshots/onboarding-organization.png" width="47%" alt="Organization onboarding" />
+  <img src="https://raw.githubusercontent.com/YosemiteCrew/Yosemite-Crew/main/apps/desktop/resources/screenshots/native-menus.png" width="47%" alt="Native application menus" />
+</p>
+<p align="center"><sub>The Electron PIMS shell: sign-in, dashboard, organization onboarding, and native menus. Source: <code>apps/desktop/resources/screenshots/</code>.</sub></p>
+
 ## Process model
 
 ```mermaid

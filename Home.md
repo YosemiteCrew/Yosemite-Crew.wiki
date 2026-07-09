@@ -8,6 +8,11 @@
 
 <p align="center"><b>The open-source operating system for animal health.</b></p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/YosemiteCrew/Yosemite-Crew/main/apps/desktop/resources/screenshots/dashboard.png" width="860" alt="Yosemite Crew PIMS dashboard" />
+  <br/><sub><i>The Yosemite Crew PIMS - the unified dashboard a veterinary practice runs on.</i></sub>
+</p>
+
 Yosemite Crew is a free, fully customizable **Practice Management System (PMS)** for veterinary care, bringing pet owners, veterinary clinics, and developers into one ecosystem. It is a product of **DuneXploration UG (haftungsbeschränkt)** and aligns with SOC 2 (Type I report available), ISO 27001:2022, and GDPR.
 
 This wiki is the **structured knowledge base for building, extending, and operating** Yosemite Crew: architecture, per-subsystem walkthroughs, the decisions behind the code (ADRs), every active design plan, and the roadmap. It complements — and does not replace — the canonical sources:

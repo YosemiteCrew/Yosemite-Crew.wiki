@@ -4,6 +4,11 @@
 
 > Companion pages: [Auth & Session](Frontend-Auth-and-Session) · [PMS UI](Frontend-PMS-UI) · [Inventory & Forms](Frontend-Inventory-and-Forms) · [Finance, Companions, Tasks](Frontend-Finance-Companions-Tasks) · [Public & Marketing Pages](Frontend-Public-and-Marketing-Pages) · [Testing](Frontend-Testing).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/YosemiteCrew/Yosemite-Crew/main/apps/desktop/resources/screenshots/dashboard.png" width="820" alt="PIMS web app dashboard" />
+  <br/><sub><i>The PIMS web app (<code>apps/frontend</code>), shown here running inside the desktop shell.</i></sub>
+</p>
+
 ## App Router layout (`src/app`)
 
 Two route groups under `src/app/(routes)`:
