@@ -21,17 +21,19 @@ The clinic is the merchant of record on its own Stripe account; the backend crea
   - `payment.ts` — `FinancePaymentService` (Stripe payment attempts / refunds / settlement).
   - `subscription.ts` — `SubscriptionStatus` / `BillingInterval` mapping.
   - `pricing.ts` — `roundMoney`, discount/tax line math.
+  - `discount-settings.ts` — `FinanceDiscountSettingsService` (per-organisation cap on the overall invoice discount).
   - `tax.ts` — Stripe Tax snapshots.
   - `events.ts` — `FinanceEventService` (finance audit events).
 
 ## Models
 
-`invoice.ts`, `expense.ts`, `account-withdrawal.ts`, `organization.billing.ts`; Prisma models `payment`, `paymentAttempt`, `refund`, `subscription`, plus tax/tenant tables. Utils: `utils/billing.ts`, `utils/payment.ts`.
+Billing entities are Prisma-only (the Mongoose billing models were removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819)): Prisma models `payment`, `paymentAttempt`, `refund`, `subscription`, plus tax/tenant tables. Utils: `utils/billing.ts`, `utils/payment.ts`.
 
 ## Notable
 
 - **Webhook signature verification** — Stripe and Stripe Connect webhooks are verified against their signing secrets on the raw body; the router is mounted before JSON parsing precisely so signatures validate.
 - **`FinanceEventService`** provides an audit-style event stream for finance, one of the decoupling mechanisms in place of a general event bus.
+- The **overall invoice discount** posts to the ledger and is capped per organisation (PR [#1866](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1866), merged 2026-07-23).
 - Multi-currency, invoice linking across booking channels, and the provider-port abstraction are covered in the [Payments & Currency plans](Plans-Payments-and-Currency).
 
 ## Related

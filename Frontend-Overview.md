@@ -36,7 +36,7 @@ A barrel (`src/app/ui/index.ts`) re-exports primitives with typed props — `But
 
 ## Security: nonce CSP
 
-`src/middleware.ts` applies a **per-request nonce CSP** to `(app)` routes (`STRICT_CSP_PATH_PREFIXES`) with **no** `'unsafe-inline'`; all other paths (public/marketing) get `allowInlineScripts: true`. This is why the `(app)` layout forces dynamic rendering — a per-request nonce can't be baked into a static page. `src/securityHeaders.ts` builds the CSP (allowlisting Stripe, Cal.com, PostHog, Stream, Cognito, S3/CloudFront, Documenso, IDEXX/Merck iframes) and other headers. See [Frontend: Public and Marketing Pages](Frontend-Public-and-Marketing-Pages).
+`src/middleware.ts` applies a **per-request nonce CSP** to `(app)` routes (`STRICT_CSP_PATH_PREFIXES`) with **no** `'unsafe-inline'`; all other paths (public/marketing) get `allowInlineScripts: true`. This is why the `(app)` layout forces dynamic rendering — a per-request nonce can't be baked into a static page. `src/securityHeaders.ts` builds the CSP (allowlisting Stripe, Cal.com, PostHog, Stream, S3/CloudFront, Documenso, IDEXX/Merck iframes) and other headers. See [Frontend: Public and Marketing Pages](Frontend-Public-and-Marketing-Pages).
 
 ## "Realtime" on the web
 

@@ -21,7 +21,7 @@ Org lifecycle and configuration, staff invites, public ratings, and the core rel
 
 ## Models
 
-`organization.ts`, `organisation.usage.counter.ts`, `organization.billing.ts`, `organisationInvite.ts`, `organisationRating.ts`, `speciality.ts`, `companion.ts`, `companion-organisation.ts`, `parent.ts`, `parent-companion.ts`, `coparentInvite.ts`, `user-profile.ts`.
+`organization.ts`, `organisationInvite.ts`, `speciality.ts`, `user-profile.ts`. Companion, parent, co-parent, usage-counter, billing, and rating entities live solely in the Prisma schema since PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) removed their Mongoose models.
 
 ## Notable
 

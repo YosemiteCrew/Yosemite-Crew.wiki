@@ -4,7 +4,7 @@
 >
 > See also: [Data Layer and Persistence](Data-Layer-and-Persistence) (current state) · [ADR Index](ADR-Index).
 
-**Status:** Accepted (migration in progress)
+**Status:** Accepted (migration complete - exit criteria met by PR #1819, 2026-07-18)
 **Date:** 2026-06-07
 
 ## Context
@@ -37,7 +37,7 @@ Adopt PostgreSQL via Prisma Migrate (`packages/database/prisma/schema.prisma`) a
 
 MongoDB decommissioned: `READ_FROM_POSTGRES` flag removed (Postgres is unconditional), all Mongoose models and the Mongo connection code deleted from `apps/backend`, and `mongoose` removed from `apps/backend/package.json`.
 
-> **Current status (2026-07):** the decommission is underway — tracked in issue [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818) (remove the MongoDB migration scaffold). See [Data Layer and Persistence](Data-Layer-and-Persistence).
+> **Current status:** done — the migration scaffold (dual-write, read-switch, Mongoose) was removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18); issue [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818) stays open for follow-ups only. See [Data Layer and Persistence](Data-Layer-and-Persistence).
 
 ## Alternatives considered
 

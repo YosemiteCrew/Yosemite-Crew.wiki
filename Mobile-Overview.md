@@ -11,7 +11,7 @@
 | Framework | React Native CLI 0.81.4 / React 19.1.0 |
 | State | Redux Toolkit 2.6 + `redux-persist` |
 | Navigation | React Navigation 7 (native-stack + bottom-tabs + drawer) |
-| Auth | AWS Amplify (Cognito) core + Firebase (social) |
+| Auth | SuperTokens (`supertokens-react-native`) — passwordless OTP + Google/Apple social exchange; Firebase is push-only |
 | Push | Firebase Cloud Messaging + Notifee |
 | Payments | `@stripe/stripe-react-native` |
 | Chat | `stream-chat-react-native` |
@@ -43,7 +43,7 @@ Each domain lives under `src/features/<domain>/` and typically owns: a Redux **s
 
 ## Bootstrap
 
-`index.js` registers push background handlers before `AppRegistry.registerComponent`. `App.tsx` is the real bootstrap: it configures Amplify, loads remote mobile config (`fetchMobileConfig`), resolves the API base URL, evaluates the app-update prompt, initializes PostHog + Stripe, and mounts the provider tree (`Provider` → `PersistGate` → `GestureHandlerRootView` → `SafeAreaProvider` → `AuthProvider` → `PreferencesProvider` → `GlobalLoaderProvider` → `AppUpdateGate` → `NotificationBootstrap` → `StripeProvider` → `NavigationContainer` → `AppContent`). Details: [Auth, Navigation, Bootstrap](Mobile-Auth-Navigation-Bootstrap).
+`index.js` registers push background handlers before `AppRegistry.registerComponent`. `App.tsx` is the real bootstrap: it initializes SuperTokens (`initSuperTokens` from `features/auth/services/superTokensClient.ts`) and the social providers, loads remote mobile config (`fetchMobileConfig`), resolves the API base URL, evaluates the app-update prompt, initializes PostHog + Stripe, and mounts the provider tree (`Provider` → `PersistGate` → `GestureHandlerRootView` → `SafeAreaProvider` → `AuthProvider` → `PreferencesProvider` → `GlobalLoaderProvider` → `AppUpdateGate` → `NotificationBootstrap` → `StripeProvider` → `NavigationContainer` → `AppContent`). Details: [Auth, Navigation, Bootstrap](Mobile-Auth-Navigation-Bootstrap).
 
 ## API access
 

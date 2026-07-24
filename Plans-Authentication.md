@@ -5,9 +5,9 @@ Moving auth off external providers and hardening web sign-in. Architecture conte
 ## SuperTokens migration
 
 > **Canonical source:** [`supertokens-migration.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/supertokens-migration.md)
-> **Status:** in progress — epic [#1672](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1672), PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763).
+> **Status:** core migration merged — PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763) (2026-07-16); epic [#1672](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1672) stays open for follow-ups (passkeys/MFA rollout, legacy grace-window removal).
 
-Replace AWS Cognito (email/OTP) and Firebase (social) with self-hosted **SuperTokens** in `apps/mobileAppYC` and `apps/backend`, behind a **feature flag with a dual-verify period** (accept old and new tokens during cutover). The migration establishes a provider-neutral auth boundary — `requireWebAuth` supersedes `authorizeCognito` — so the provider becomes a swappable adapter. The seven-role RBAC model is preserved. Decision record: [ADR-0003](ADR-0003-Auth-Boundary-SuperTokens).
+Replaced AWS Cognito (email/OTP) and Firebase (social) with self-hosted **SuperTokens** in `apps/backend`, `apps/frontend`, and `apps/mobileAppYC`, behind a **feature flag with a dual-verify period** (residual legacy tokens accepted during cutover under `AUTH_LEGACY_TOKEN_GRACE`). The migration established a provider-neutral auth boundary — `requireWebAuth` replaced `authorizeCognito` — so the provider is a swappable adapter. The seven-role RBAC model was preserved. Decision record: [ADR-0003](ADR-0003-Auth-Boundary-SuperTokens).
 
 ## Passkeys, MFA / 2FA (web PIMS)
 

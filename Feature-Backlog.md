@@ -1,6 +1,6 @@
 # Feature Backlog
 
-Older feature ideas and standing enhancement issues that predate the current [Future-Scope Register](Future-Scope-Register). These are open [GitHub Issues](https://github.com/YosemiteCrew/Yosemite-Crew/issues) — the register is canonical; this is a browsable grouping.
+Older feature ideas and standing enhancement issues that predate the current [Future-Scope Register](Future-Scope-Register). The tables list open [GitHub Issues](https://github.com/YosemiteCrew/Yosemite-Crew/issues) — the register is canonical; this is a browsable grouping.
 
 ## Pet-owner / clinical features
 
@@ -28,17 +28,11 @@ Older feature ideas and standing enhancement issues that predate the current [Fu
 
 | # | Item |
 |---|------|
-| [1757](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1757) | Inventory save & stock display fixes |
-| [1755](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1755) | Room occupancy sync, billing/discharge readiness, invoice de-dup, packet signing |
-| [1635](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1635) | Inventory & Dispensary surface - Work Batch 9 |
 | [1608](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1608) | Automate status-page incidents (OpenStatus webhook) |
 
-## CI / platform hygiene
+## Recently closed
 
-| # | Item |
-|---|------|
-| [1764](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1764) | Align Dependabot updates with `dev` |
-| [1591](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1591) | Reduce GitHub Actions runtime, remove duplicated CI work |
+Formerly-listed backlog items that have since shipped: [#1757](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1757), [#1755](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1755), and [#1635](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1635) (inventory/room-occupancy fixes, closed via the PIMS work batches); [#1764](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1764) (Dependabot alignment, closed 2026-07-14; the grouping itself delivered by PRs [#1856](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1856)/[#1955](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1955)); [#1591](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1591) (Actions runtime, closed 2026-07-14; the runtime cut delivered by the single-run pipeline PR [#1939](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1939), merged 2026-07-20).
 
 ## Related
 

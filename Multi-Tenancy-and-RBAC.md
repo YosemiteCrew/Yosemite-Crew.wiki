@@ -8,7 +8,7 @@ Yosemite Crew uses **row-level org scoping** for the core product and **schema-p
 
 ### Row-level org scoping (core product)
 
-- Core entities carry an `organisationId`; queries and RBAC checks are scoped by it. Cross-tenant access is a bug class, not a feature — it is a standing focus of the [security-hardening workstream](Security) (cross-tenant authorization, RBAC scoping — [#1796](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1796)).
+- Core entities carry an `organisationId`; queries and RBAC checks are scoped by it. Cross-tenant access is a bug class, not a feature — the boundary was hardened repo-wide in PR [#1860](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1860) (merged 2026-07-18): tenant scope is now derived from the resource being accessed and permission checks were tightened. New cross-tenant findings are treated as [security bugs](Security) as found.
 - An `Organization` model holds locale/currency (immutable after onboarding), country/regulatory config, feature flags, and appointment configuration. See the org model in the [architecture guide](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/guide/pims-architecture.md).
 
 ### Schema-per-tenant (developer platform)
@@ -31,7 +31,7 @@ Authorization is role-based and org-scoped. The model has **seven roles**, each 
 | `ASSISTANT` | Support tasks |
 | `RECEPTIONIST` | Appointments, check-in, billing/invoices, triage view |
 
-Permissions are strings like `appointments:view:any`, `prescription:write`, `controlled-substances:log`, `billing:view:any`, `vitals:record`. They travel in the session's org context claim (see [Authentication and Identity](Authentication-and-Identity)) and are enforced server-side. This role structure is preserved across the [SuperTokens migration](ADR-0003-Auth-Boundary-SuperTokens).
+Permissions are strings like `appointments:view:any`, `prescription:write`, `controlled-substances:log`, `billing:view:any`, `vitals:record`. They travel in the session's org context claim (see [Authentication and Identity](Authentication-and-Identity)) and are enforced server-side. This role structure was preserved across the [SuperTokens migration](ADR-0003-Auth-Boundary-SuperTokens).
 
 ```mermaid
 flowchart LR

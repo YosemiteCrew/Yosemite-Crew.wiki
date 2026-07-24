@@ -17,7 +17,7 @@ A curated backlog of larger capabilities, filed as GitHub issues under the **`fu
 | [1664](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1664) | Multi-Species Expansion | PMS / App / Backend |
 | [1663](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1663) | AI-Native Clinical Discussion | PMS / Backend |
 | [1662](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1662) | Voice-to-Text and Summarizer | PMS / Backend |
-| [1661](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1661) | Veterinary Calculators and Charts | PMS / App / Backend |
+| [1661](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1661) | Veterinary Calculators and Charts | PMS / App / Backend — **partially shipped**: an 18-calculator library landed via PR [#1671](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1671) (merged 2026-07-03) and surfaces as a workspace `CalculatorsPanel` side modal via PR [#1977](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1977); charts remain |
 | [1660](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1660) | AAHA / Inventory Codes and Controlled-Substance Enhancements | PMS / Backend |
 | [1658](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1658) | Country Regulations and Compliance Packs | PMS / Backend |
 | [1657](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1657) | Delete / Transfer Ownership | PMS / Superadmin / Backend |

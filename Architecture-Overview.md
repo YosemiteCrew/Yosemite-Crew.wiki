@@ -17,9 +17,9 @@ A recurring design rule: external vendors sit behind an interface, so no single 
 
 | Concern | Boundary | Implementations |
 |---------|----------|-----------------|
-| Auth | provider-neutral guard ([ADR-0003](ADR-0003-Auth-Boundary-SuperTokens)) | SuperTokens (target); Cognito + Firebase (current) |
+| Auth | provider-neutral guard ([ADR-0003](ADR-0003-Auth-Boundary-SuperTokens)) | SuperTokens (current, self-hosted, via `@yosemite-crew/auth`); Cognito + Firebase (legacy, grace-window token verifiers only) |
 | Payments | `PaymentProviderPort` ([ADR-0002](ADR-0002-Stripe-Direct-Charges)) | Stripe (direct charges); CareCredit / Scratchpay (financing) |
-| Labs | `ILabProvider` | IDEXX (live), Antech / in-house (planned) |
+| Labs | `LabOrderAdapter` | IDEXX (live), Antech / in-house (planned) |
 | AI | `IAIProvider` | Anthropic, OpenAI (bring-your-own key) |
 | Email | `IMailer` | provider-swappable |
 
@@ -48,7 +48,7 @@ Full build tooling and workspace commands: [CONTRIBUTING.md](https://github.com/
 
 - **Language:** TypeScript everywhere. **Monorepo:** pnpm workspaces + Turborepo.
 - **Backend:** Node.js + Express, layered Router → Controller → Service → Model, Zod validation, Winston logging, BullMQ jobs. See [Backend Overview](Backend-Overview).
-- **Database:** PostgreSQL via Prisma (Supabase-hosted managed Postgres; accessed through the connection string, no Supabase SDK). Legacy MongoDB is being retired. See [Data Layer](Data-Layer-and-Persistence) and [ADR-0001](ADR-0001-Postgres-Prisma).
+- **Database:** PostgreSQL via Prisma (Supabase-hosted managed Postgres; accessed through the connection string, no Supabase SDK). The legacy MongoDB store was retired — its migration scaffold was removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18). See [Data Layer](Data-Layer-and-Persistence) and [ADR-0001](ADR-0001-Postgres-Prisma).
 - **Web:** Next.js + React, Zustand for state. **Mobile:** React Native, Redux Toolkit.
 - **Realtime:** Redis Pub/Sub event bus → Socket.IO (web) + FCM (mobile). See [Realtime and Notifications](Realtime-and-Notifications).
 - **Infra:** AWS; Redis for cache and the event bus/queues.
@@ -71,7 +71,6 @@ flowchart LR
 
     subgraph Data
         PG[(Postgres<br/>via Prisma)]
-        MDB[(MongoDB<br/>legacy, being retired)]
         REDIS[(Redis)]
     end
 
@@ -84,7 +83,6 @@ flowchart LR
     DESK --> API
     DEV --> API
     API --> PG
-    API -. flag-gated .-> MDB
     API --> STRIPE
     API --> STREAM
     STREAM --> FE
@@ -96,7 +94,7 @@ flowchart LR
 ## How the pieces connect
 
 - **The backend is the single source of business logic.** Web, mobile, desktop, and third-party developer apps are all clients of the same API. Clinical and financial rules live server-side, never in a client.
-- **Postgres/Prisma is the target system of record**, migrated incrementally from MongoDB behind the `READ_FROM_POSTGRES` flag ([ADR-0001](ADR-0001-Postgres-Prisma); retirement tracked in [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818)).
+- **Postgres/Prisma is the sole system of record.** The incremental migration from MongoDB completed, and its dual-write/read-switch scaffold was removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18) ([ADR-0001](ADR-0001-Postgres-Prisma); follow-ups tracked in [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818)).
 - **Chat runs on Stream Chat, push on FCM, and background automation on BullMQ** (Redis-backed). A Redis/Socket.IO org-event bus for browser live-sync is designed but not yet wired ([Realtime](Realtime-and-Notifications)).
 - **Money never touches the platform** — clinics are the merchant of record on their own Stripe accounts ([ADR-0002](ADR-0002-Stripe-Direct-Charges)).
 

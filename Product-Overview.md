@@ -26,8 +26,8 @@ See [Frontend Overview](Frontend-Overview) and [Desktop PIMS Shell](Desktop-PIMS
 
 A first-class developer platform — the product is designed as **infrastructure**, in the spirit of the WordPress plugin model:
 
-- **Build on the APIs** — public APIs, OpenAPI docs, an MCP server, and a `create-yosemite-app` starter let developers extend the PIMS.
-- **Your own tenant** — sign up, provision a tenant, and customize a PIMS; an in-browser AI editing agent can draft config changes ([ADR-0005](ADR-0005-AI-Editing-Agent-Security)).
+- **Build on the APIs** — public APIs and OpenAPI docs (`apps/dev-docs`) let developers extend the PIMS today. An MCP server and a `create-yosemite-app` starter are in development ([#1787](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1787) / PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788)).
+- **Your own tenant** (in development) — sign up, provision a tenant, and customize a PIMS ([#1582](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1582)); an in-browser AI editing agent that drafts config changes is designed in [ADR-0005](ADR-0005-AI-Editing-Agent-Security).
 - **Bring your own keys** — integrations are free; orgs/developers supply their own provider keys.
 
 See [Developer Portal](Developer-Portal).

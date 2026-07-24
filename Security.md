@@ -32,9 +32,10 @@ Security is designed in at several layers, documented across this wiki:
 
 ## Active security work
 
-- **Security hardening** — cross-tenant authorization, RBAC scoping, and CI supply-chain: [#1796](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1796) (broader remediation of automated-scan findings: [#1638](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1638)).
 - **Supply-chain security initiative** (SBOM, Dependabot, CI hardening): epic [#1721](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1721) — see [CI/CD Pipeline](CICD-Pipeline).
 - IDOR / object-authorization fixes are handled as they're found (e.g. mobile task-detail access scoping).
+
+**Completed:** the security-hardening workstream — cross-tenant authorization, RBAC scoping, and CI supply-chain ([#1796](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1796), remediating the automated-scan findings in [#1638](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1638)) — closed on 2026-07-14. Its successor, the 292-finding triage, landed in PR [#1860](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1860) (merged 2026-07-18), which hardened cross-tenant authorization and permission checks repo-wide: tenant scope is now derived from the resource being accessed.
 
 ## Compliance
 

@@ -1,30 +1,33 @@
 # Authentication and Identity
 
-How users prove who they are, and the migration moving auth off external providers. The **decision** is [ADR-0003](ADR-0003-Auth-Boundary-SuperTokens); the full rollout plan is [Plans - Authentication](Plans-Authentication).
+How users prove who they are, and the migration that moved auth off external providers. The **decision** is [ADR-0003](ADR-0003-Auth-Boundary-SuperTokens); the rollout plan was [Plans - Authentication](Plans-Authentication).
 
 ## Current state
 
-Authentication is split across two external identity providers:
+Authentication runs on self-hosted **SuperTokens** behind a provider-neutral boundary, across all three clients (landed via PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763), merged 2026-07-16):
 
-- **Web (PIMS):** AWS **Cognito** — email / OTP, JWT verified against Cognito's JWKS. Backend middleware historically named the provider directly (`authorizeCognito`).
-- **Mobile (pet owners):** **Firebase** — social sign-in, plus a custom mobile auth path (`AuthUserMobile`).
-- **Realtime:** the Socket.IO handshake verifies the same Cognito JWT, so websockets add no new auth surface ([Realtime](Realtime-and-Notifications)).
+- **Backend:** `packages/auth` (`@yosemite-crew/auth`) owns `initSuperTokens` and `createSessionMiddleware`; `apps/backend/src/middlewares/auth.ts` exposes the provider-neutral guards `requireWebAuth`, `requireMobileAuth`, and `requireAnyAuth` (provider selected at deployment time via `AUTH_PROVIDER`).
+- **Web (PIMS):** `supertokens-web-js` — email/password sign-in with MFA (`totp` | `otp-email`) and cookie sessions with automatic refresh (`src/app/lib/authClient.ts` + `authStore.ts`), plus GitHub ThirdParty sign-in for developers. See [Frontend: Auth and Session](Frontend-Auth-and-Session).
+- **Mobile (pet owners):** `supertokens-react-native` — passwordless OTP plus Google/Apple social sign-in exchanged through SuperTokens `signinup`. See [Mobile: Auth, Navigation, Bootstrap](Mobile-Auth-Navigation-Bootstrap).
+- **Legacy:** **Cognito** and **Firebase** survive only as grace-window verifiers (`packages/auth/src/providers/legacy-cognito/`, gated by `AUTH_LEGACY_TOKEN_GRACE`), so residual pre-cutover tokens don't hard-fail during the migration window.
 
-## Target: a provider-neutral boundary with SuperTokens
+## The provider-neutral boundary with SuperTokens
 
-[ADR-0003](ADR-0003-Auth-Boundary-SuperTokens) introduces a **provider-neutral authentication boundary** and makes self-hosted **SuperTokens** the first adapter behind it:
+[ADR-0003](ADR-0003-Auth-Boundary-SuperTokens) introduced a **provider-neutral authentication boundary** and made self-hosted **SuperTokens** the first adapter behind it:
 
-- Route protection stops naming a vendor — `requireWebAuth` supersedes `authorizeCognito`.
-- Email/OTP (Cognito) and social (Firebase) sign-in migrate onto self-hosted SuperTokens in `apps/backend` and `apps/mobileAppYC`, rolled out **behind a feature flag with a dual-verify window** rather than a hard switch.
+- Route protection stops naming a vendor — `requireWebAuth` replaced `authorizeCognito`.
+- Email/OTP (Cognito) and social (Firebase) sign-in migrated onto self-hosted SuperTokens in `apps/backend`, `apps/frontend`, and `apps/mobileAppYC`, rolled out **behind a feature flag with a dual-verify window** rather than a hard switch.
 - The SuperTokens deployment sits in the **same declared region** as tenant data, giving identity and tenant data one residency posture ([ADR-0004](ADR-0004-Developer-Tenant-Data-Residency)).
+
+The dual-verify cutover mechanism, as implemented (legacy verification is gated by `AUTH_LEGACY_TOKEN_GRACE`):
 
 ```mermaid
 sequenceDiagram
     participant C as Client
     participant API as Backend (requireWebAuth)
     participant NEW as SuperTokens
-    participant OLD as Cognito / Firebase
-    Note over API: dual-verify window (feature-flagged)
+    participant OLD as Cognito / Firebase (legacy)
+    Note over API: dual-verify grace window (AUTH_LEGACY_TOKEN_GRACE)
     C->>API: request with token
     API->>NEW: verify (new provider)
     alt valid on SuperTokens
@@ -36,7 +39,7 @@ sequenceDiagram
     API-->>C: authorized (org-scoped)
 ```
 
-Tracked as epic [#1672](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1672) / PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763). Roadmap items on top of the migration — **passkeys (WebAuthn) and MFA/2FA** for the web PIMS — are captured in [Plans - Authentication](Plans-Authentication).
+Landed as PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763) (merged 2026-07-16); epic [#1672](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1672) stays open for follow-ups. Roadmap items on top of the migration — **passkeys (WebAuthn) and the broader MFA/2FA rollout** for the web PIMS — are captured in [Plans - Authentication](Plans-Authentication).
 
 ## Authorization: org context + RBAC
 
@@ -51,7 +54,7 @@ interface OrgSessionClaim {
 }
 ```
 
-The seven-role model and its fine-grained permission strings are documented in [Multi-Tenancy and RBAC](Multi-Tenancy-and-RBAC). This role structure is preserved across the SuperTokens migration.
+The seven-role model and its fine-grained permission strings are documented in [Multi-Tenancy and RBAC](Multi-Tenancy-and-RBAC). This role structure was preserved across the SuperTokens migration.
 
 ## Developer platform identity
 

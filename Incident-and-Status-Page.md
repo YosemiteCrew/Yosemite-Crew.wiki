@@ -13,7 +13,7 @@ Today, incidents are largely posted manually. [Issue #1608](https://github.com/Y
 ## Related monitoring
 
 - **Application quality/security signals** flow through SonarCloud, CodeQL, and Aikido — see [Code Quality Gates](Code-Quality-Gates) and [Security](Security).
-- **Realtime/backend health** during an incident: the [Realtime Setup](Realtime-Setup) scaling notes describe graceful degradation (e.g. Redis outages don't fail mutations).
+- **Realtime/backend health** during an incident: see [Realtime Setup](Realtime-Setup) for what is actually wired today (Stream chat, BullMQ workers) versus designed-only.
 
 ## Reporting a security incident
 

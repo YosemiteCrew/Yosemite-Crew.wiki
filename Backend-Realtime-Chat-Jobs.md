@@ -15,7 +15,7 @@ Chat, push notifications, and background automation. Architecture context: [Real
 
 - Routers: `notification.router.ts` (`NotificationController`), `deviceToken.router.ts`, `marketing-unsubscribe.router.ts`.
 - Services: `notification.service.ts`, `deviceToken.service.ts`, `marketing-unsubscribe.service.ts`, `contact-us.service.ts`; utils `notificationTemplates.ts`, `org-usage-notifications.ts`, `email.ts`, `email-templates.ts`.
-- Models: `notification.ts`, `deviceToken.ts`, `contect-us.ts` (sic).
+- Models: `contect-us.ts` (sic); notification and device-token entities are Prisma-only since PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819).
 - Delivery: mobile push via `firebase-admin` (FCM); email via AWS SES/Pinpoint. Setup: [Notifications Setup](Notifications-Setup).
 
 ## Background jobs (BullMQ)

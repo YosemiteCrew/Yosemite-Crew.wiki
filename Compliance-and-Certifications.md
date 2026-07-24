@@ -22,7 +22,7 @@ Yosemite Crew handles veterinary health and financial data, so compliance is a f
 Accessibility is enforced, not aspirational:
 
 - **Target:** WCAG **2.1 AA** as the floor, **2.2 AA** as the goal, driven by the EU Accessibility Act (EAA) and Germany's BFSG.
-- **Enforced in CI:** jest-axe / axe-core assertions on every frontend component (`frontend-a11y` workflow), plus ARIA patterns required for interactive elements, status, forms, tabs, dialogs, and tables.
+- **Enforced in CI:** jest-axe / axe-core assertions on every frontend component run inside the consolidated `ci.yaml` pipeline (the standalone `frontend-a11y` workflow was folded into it by PR [#1939](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1939)), with a Playwright smoke + a11y leg in `frontend-e2e.yml`; ARIA patterns are required for interactive elements, status, forms, tabs, dialogs, and tables.
 - **Manual checks** that tooling can't automate — 200% zoom, reflow, reduced motion — have documented regression checklists.
 
 The audit plan and checklists are in [Accessibility](Accessibility). A dedicated `/accessibility` statement page is part of the remediation.

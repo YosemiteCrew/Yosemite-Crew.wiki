@@ -45,7 +45,7 @@ fix(backend): prevent duplicate invoice generation
 
 ## Issue and PR templates
 
-Follow the section headings in [`.github/ISSUE_TEMPLATE/`](https://github.com/YosemiteCrew/Yosemite-Crew/tree/main/.github/ISSUE_TEMPLATE) and [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/.github/PULL_REQUEST_TEMPLATE.md) exactly — not just the style rules.
+Bug reports go through a structured GitHub issue form (`bug_report.yml`, since PR [#1862](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1862)) — fill every required field. For the remaining markdown templates in [`.github/ISSUE_TEMPLATE/`](https://github.com/YosemiteCrew/Yosemite-Crew/tree/main/.github/ISSUE_TEMPLATE) (`feature_request.md`, `custom.md`) and [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/.github/PULL_REQUEST_TEMPLATE.md), follow the section headings exactly — not just the style rules.
 
 ## After merge
 

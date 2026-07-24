@@ -4,7 +4,7 @@ The heart of the clinical workflow — the full **appointment lifecycle**, **ava
 
 ## What it owns
 
-An appointment moves through: `requested → accepted/rejected → checked-in → admitted → ready-for-billing → completed/no-show` (see the state machine in the [PIMS architecture guide](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/guide/pims-architecture.md)). There are **two route trees**: a mobile one (pet-owner / object-scoped via `authorizeCognitoMobile`, not role-based) and a PMS one (RBAC-guarded). This is the subsystem that most exercises the Prisma migration — the active service is `appointment.prisma.service.ts`, with a legacy `appointment.service.ts` alongside.
+An appointment moves through: `requested → accepted/rejected → checked-in → admitted → ready-for-billing → completed/no-show` (see the state machine in the [PIMS architecture guide](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/guide/pims-architecture.md)). There are **two route trees**: a mobile one (pet-owner / object-scoped via `requireMobileAuth`, not role-based) and a PMS one (RBAC-guarded). This is the subsystem that most exercised the Prisma migration — now complete, with the dual-write/read-switch scaffold removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18); the active service is `appointment.prisma.service.ts`, with a legacy `appointment.service.ts` still alongside.
 
 ```mermaid
 stateDiagram-v2

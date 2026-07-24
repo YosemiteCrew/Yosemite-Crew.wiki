@@ -27,7 +27,7 @@ Forms live in `components/forms/` (`AddressFields.tsx`).
 
 ## Shared hooks
 
-`useAddressAutocomplete`, `useBottomSheets`, `useFormScreen`, `usePermissions`, `useCurrencyPreference`, `useLiquidGlassHeaderLayout`, and **`useTheme`** — the theming entry point. `useTheme` comes from `createThemeHook(DARK_MODE_ENABLED)`; dark mode is globally gated off today (`DARK_MODE_ENABLED = false`) pending the [warm-bone redesign](Design-System-and-Tokens) ([#1791](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1791)).
+`useAddressAutocomplete`, `useBottomSheets`, `useFormScreen`, `usePermissions`, `useCurrencyPreference`, `useLiquidGlassHeaderLayout`, and **`useTheme`** — the theming entry point. `useTheme` resolves the active warm-bone theme (light or espresso dark) from the persisted Redux preference (`src/features/theme/`) plus the OS color scheme (`Appearance.addChangeListener`), and returns `setTheme('light' | 'dark' | 'system')`, `toggleTheme`, and `darkModeLocked: false` — dark mode shipped with the mobile [warm-bone redesign](Design-System-and-Tokens) foundation (PR [#1792](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1792), merged 2026-07-20; epic [#1791](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1791)).
 
 ## Shared services
 
@@ -35,7 +35,7 @@ Forms live in `components/forms/` (`AddressFields.tsx`).
 
 ## Theme
 
-`src/theme/` — `colors.ts`, `typography.ts`, `spacing.ts`, `semanticTokens.ts` (mapped to `@yosemite-crew/design-tokens`, no raw hex in semantic layer), `themes.ts` (`lightTheme`/`darkTheme`), `index.ts`. Theme state is a Redux slice (`src/features/theme/themeSlice.ts`). See [Design System and Tokens](Design-System-and-Tokens).
+`src/theme/` — `colors.ts`, `typography.ts`, `spacing.ts`, `semanticTokens.ts` (mapped to `@yosemite-crew/design-tokens`, no raw hex in semantic layer), `themes.ts` (`lightTheme`/`darkTheme`), `motion.ts`, `index.ts`. Theme state is a Redux slice (`src/features/theme/themeSlice.ts`). See [Design System and Tokens](Design-System-and-Tokens).
 
 ## Related
 

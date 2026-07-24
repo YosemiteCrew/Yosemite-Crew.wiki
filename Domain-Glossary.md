@@ -48,9 +48,9 @@ The vocabulary used across the codebase and this wiki — veterinary domain term
 |------|---------|
 | **Stripe Connect** | The payment rail; each clinic is the merchant of record on its own Standard Connect account. See [Payments Architecture](Payments-Architecture). |
 | **CareCredit / Scratchpay** | Point-of-care financing partners (not card processors). |
-| **IDEXX / Antech** | Lab providers behind the `ILabProvider` interface. |
+| **IDEXX / Antech** | Lab providers behind the `LabOrderAdapter` interface. |
 | **Merck (Veterinary Manual)** | Clinical reference content integrated into the mobile app. |
-| **SuperTokens** | Self-hosted auth provider being adopted to replace Cognito + Firebase; migration in progress ([ADR-0003](ADR-0003-Auth-Boundary-SuperTokens)) - the web client is still Cognito today. |
+| **SuperTokens** | Self-hosted auth provider that replaced Cognito + Firebase across web, mobile, and backend ([ADR-0003](ADR-0003-Auth-Boundary-SuperTokens); landed via PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763), merged 2026-07-16). A legacy-token grace verifier (`AUTH_LEGACY_TOKEN_GRACE`) remains during the cutover window. |
 | **BullMQ** | Redis-backed job queue for async work (lab syncs, reminders, notifications). |
 
 ## Related

@@ -14,7 +14,7 @@ Keeping providers behind `getIntegrationAdapter` / `getLabOrderAdapter` is the "
 - Routers: `lab-order.router.ts` (`LabOrderController` + `LabCensusController`), `lab-result.router.ts` (`LabResultController`).
 - Controllers: `web/lab-order.controller.ts`, `web/lab-result.controller.ts`, `web/lab-census.controller.ts`.
 - Services: `lab-order.service.ts`, `lab-result.service.ts`, `lab-status.service.ts`, `lab-census.service.ts`, `idexx-reference.service.ts`, `idexx-results.service.ts`, `idexx-results-query.service.ts`.
-- Models: `lab-order.ts`, `lab-result.ts`, `lab-result-sync-state.ts`.
+- Models: lab order/result entities are Prisma-only (their Mongoose models were removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819)).
 - Async: `idexx-reference.*`, `lab-status.*`, `lab-results.*` BullMQ jobs poll and ingest results into the companion timeline.
 
 ## Merck (knowledge)
@@ -27,7 +27,7 @@ Supporting integrations that back clinical coding and audit:
 
 - Codes: `code.router.ts` → `web/code.controller.ts` → `code.service.ts`, `code-sync.service.ts`, `clinical-terms.service.ts`; models `code-entry.ts`, `code-mapping.ts`. This powers the [SOAP clinical-term autocomplete plan](Plans-Clinical-Terms-SOAP) (`GET /v1/codes/terms/suggest`).
 - Audit: `audit-trail.router.ts` → `web/audit-trail.controller.ts` → `audit-trail.service.ts`, model `audit-trail.ts`.
-- Integration accounts (per-org credentials): `integration.router.ts` → `web/integration.controller.ts` → `integration.service.ts`; model `integration-account.ts`.
+- Integration accounts (per-org credentials): `integration.router.ts` → `web/integration.controller.ts` → `integration.service.ts` (the entity is Prisma-only since PR #1819).
 
 ## Related
 

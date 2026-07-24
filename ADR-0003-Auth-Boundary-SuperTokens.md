@@ -2,7 +2,7 @@
 
 > **Provisional page.** The canonical ADR file has not yet landed on `main` — it ships with PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763) (epic [#1672](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1672)). This page summarizes the decision as referenced by [ADR-0004](ADR-0004-Developer-Tenant-Data-Residency) and [ADR-0005](ADR-0005-AI-Editing-Agent-Security) and the [SuperTokens migration plan](Plans-Authentication); once the ADR file merges, this page becomes a mirror of it.
 
-**Status:** Proposed (PR #1763, pending merge)
+**Status:** Accepted (PR #1763, merged 2026-07-16)
 **Date:** 2026-07-02
 
 ## Context
@@ -15,7 +15,7 @@ The developer platform (epic [#1582](https://github.com/YosemiteCrew/Yosemite-Cr
 
 Introduce a **provider-neutral authentication boundary** and make **self-hosted SuperTokens** the first adapter behind it:
 
-- Replace the Cognito-specific middleware with a provider-neutral guard — `requireWebAuth` supersedes `authorizeCognito` — so route protection no longer names a vendor. Downstream work (e.g. PR [#1696](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1696)) renames call sites to the neutral guard once this lands.
+- Replace the Cognito-specific middleware with a provider-neutral guard — `requireWebAuth` supersedes `authorizeCognito` — so route protection no longer names a vendor. Downstream work (e.g. PR [#1696](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1696)) renames call sites to the neutral guard now that this has landed.
 - Migrate email/OTP (Cognito) and social (Firebase) sign-in onto self-hosted SuperTokens in `apps/backend` and `apps/mobileAppYC`, rolled out **behind a feature flag with a dual-verify period** (accept tokens from the old and new systems during cutover) rather than a hard switch.
 - The SuperTokens deployment sits in the **same declared region** as tenant data, so identity and tenant data share one residency posture ([ADR-0004](ADR-0004-Developer-Tenant-Data-Residency)).
 

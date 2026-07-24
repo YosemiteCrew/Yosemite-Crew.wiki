@@ -18,7 +18,7 @@ Operational guide for the mobile push stack. Architecture context: [Realtime and
 
 ## How it connects to the backend
 
-Push payloads originate from the backend's `NotificationService`, fanned out from the same mutation flow that drives web realtime (the Redis [event bus](Realtime-and-Notifications)). Heavier async sends (reminders, batched notifications) run on **BullMQ** workers — see [Backend: Realtime, Chat, Jobs](Backend-Realtime-Chat-Jobs).
+Push payloads originate from the backend's `NotificationService`, invoked directly by the mutation flows (there is no event bus today — the org-event bus in [Realtime and Notifications](Realtime-and-Notifications) is an unimplemented design). Heavier async sends (reminders, batched notifications) run on **BullMQ** workers — see [Backend: Realtime, Chat, Jobs](Backend-Realtime-Chat-Jobs).
 
 ## Related
 

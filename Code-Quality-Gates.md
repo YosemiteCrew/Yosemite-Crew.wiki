@@ -4,11 +4,12 @@ The automated bars every change must clear before it merges. These run in CI ([C
 
 ## SonarCloud (SonarQube Cloud)
 
-Three separate projects, one per app:
+Four separate projects, one per app:
 
 - `yosemitecrew_Yosemite-Crew_Backend`
 - `yosemitecrew_Yosemite-Crew_Frontend`
 - `yosemitecrew_Yosemite-Crew_MobileAppYC`
+- `yosemitecrew_Yosemite-Crew_Desktop`
 
 Quality-gate, coverage, bugs, code-smell, and reliability badges are on the [README](https://github.com/YosemiteCrew/Yosemite-Crew#-code-quality-sonarcloud). Representative rules for new code:
 

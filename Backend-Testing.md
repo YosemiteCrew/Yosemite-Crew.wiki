@@ -9,7 +9,7 @@ How the backend is tested. General strategy: [Testing Strategy](Testing-Strategy
 
 ## Setup
 
-`test/jest.setup.ts` (setupFilesAfterEnv) forces the migration flags off for a deterministic baseline — `DUAL_WRITE_ENABLED=false`, `DUAL_WRITE_STRICT=false`, `READ_FROM_POSTGRES=false` — stubs `STREAM_API_KEY`/`SECRET`, and `jest.mock`s `src/utils/dual-write` so services don't dual-write in tests. MongoDB-backed tests use **`mongodb-memory-server`** (also available to `config/db.ts` via `USE_INMEMORY_DB`); Prisma is mapped to the real package source.
+`test/jest.setup.ts` (setupFilesAfterEnv) only stubs `STREAM_API_KEY`/`STREAM_API_SECRET`. The MongoDB migration scaffold this file used to neutralize — the `DUAL_WRITE_*`/`READ_FROM_POSTGRES` flags, the `src/utils/dual-write` mock, `mongodb-memory-server`, and `config/db.ts` — was removed with the scaffold itself in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18, fixes [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818)); there are no MongoDB-backed tests anymore, and Prisma is mapped to the real package source.
 
 ## Module mapping
 
@@ -17,7 +17,7 @@ How the backend is tested. General strategy: [Testing Strategy](Testing-Strategy
 
 ## Coverage
 
-Provider **v8**, output `coverage/`. `collectCoverageFrom` = `src/**/*.ts` with an explicit exclusion list (e.g. `middlewares/auth.ts`, `utils/dual-write.ts`, some lab/room/invite controllers). On `--coverage` runs, `workerIdleMemoryLimit: 512MB` avoids a known V8 coverage assertion on CI. SonarCloud config at `sonar-project.properties` — see [Code Quality Gates](Code-Quality-Gates).
+Provider **v8**, output `coverage/`. `collectCoverageFrom` = `src/**/*.ts` with an explicit exclusion list (e.g. `middlewares/auth.ts`, some lab/room/invite controllers). On `--coverage` runs, `workerIdleMemoryLimit: 512MB` avoids a known V8 coverage assertion on CI. SonarCloud config at `sonar-project.properties` — see [Code Quality Gates](Code-Quality-Gates).
 
 ## Related
 

@@ -4,7 +4,7 @@ How the web app is tested. General strategy: [Testing Strategy](Testing-Strategy
 
 ## Layout and scale
 
-Jest + React Testing Library. All unit tests live under **`src/app/__tests__/`**, mirroring source paths (`stores/`, `hooks/`, `services/`, `components/`, `pages/`, `ui/`, `lib/`, `features/`, …) — **~620 test files**. Every Zustand store has a sibling test in `__tests__/stores/`.
+Jest + React Testing Library. All unit tests live under **`src/app/__tests__/`**, mirroring source paths (`stores/`, `hooks/`, `services/`, `components/`, `pages/`, `ui/`, `lib/`, `features/`, …) — **~850 test files**. Every Zustand store has a sibling test in `__tests__/stores/`.
 
 ## Coverage: a governance mandate
 

@@ -12,10 +12,10 @@ Yosemite Crew models clinical data against **FHIR R4** so it can interoperate wi
 
 ## Lab integrations behind an interface
 
-Lab connectivity sits behind an **`ILabProvider`** interface so no single lab vendor is load-bearing:
+Lab connectivity sits behind the **`LabOrderAdapter`** interface (`apps/backend/src/labs/types.ts`, resolved via `getLabOrderAdapter()`; integration accounts resolve via `getIntegrationAdapter()` in `src/integrations/`) so no single lab vendor is load-bearing:
 
-- **IDEXX** is the live implementation (lab orders and results flow into the companion's clinical timeline).
-- **Antech**, **Zoetis**, and in-house analyzers are modeled as additional implementations of the same interface.
+- **IDEXX** is the live — and currently only — implementation (lab orders and results flow into the companion's clinical timeline).
+- **Antech**, **Zoetis**, and in-house analyzers are prospective future adapters behind the same seam; they are not modeled in code today.
 
 Lab orders and result ingestion are async (BullMQ) and land in the unified companion history — see [Backend: Integrations](Backend-Integrations) and [Backend: Realtime, Chat, Jobs](Backend-Realtime-Chat-Jobs).
 

@@ -16,11 +16,11 @@ Clinics build **form templates**, **assign** them to appointments/companions, re
 
 ## Services
 
-`form.service.ts`, `formPDF.service.ts`, `formSigning.service.ts`, `form-assignment.service.ts`, `template.service.ts`, `rendered-document.service.ts`, `rendered-document-renderer.service.ts`, `clinical-artifact.service.ts`, `clinical-packet-pdf.service.ts`, `document.service.ts`, `document-pdf-template-registry.service.ts`, `organisation-document.service.ts`, `documenso.service.ts`, `workspace-document-packet.service.ts`, `attachmentScanner.service.ts` (VirusTotal). Mappers: `fhir-template.mapper.ts`, `fhir-clinical-artifact.mapper.ts`; blueprints `clinical-template-blueprints.ts`; PDF assets in `utils/pdf-templates/` and `utils/formPDFTemplate.html`.
+`form.service.ts`, `formPDF.service.ts`, `formSigning.service.ts`, `form-assignment.service.ts`, `template.service.ts`, `rendered-document.service.ts`, `rendered-document-renderer.service.ts`, `clinical-artifact.service.ts`, `clinical-packet-pdf.service.ts`, `document.service.ts`, `document-scope.ts` (binds documents/templates to their owning tenant), `document-pdf-template-registry.service.ts`, `organisation-document.service.ts`, `documenso.service.ts`, `workspace-document-packet.service.ts`, `attachmentScanner.service.ts` (VirusTotal). Mappers: `fhir-template.mapper.ts`, `fhir-clinical-artifact.mapper.ts`; blueprints `clinical-template-blueprints.ts`; PDF assets in `utils/pdf-templates/` and `utils/formPDFTemplate.html`.
 
 ## Models
 
-`form.ts`, `document.ts`, `organisation-document.ts` (templates/rendered docs are Prisma-side).
+`form.ts`, `organisation-document.ts` (documents, templates, and rendered docs are Prisma-side; `models/document.ts` was removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819)).
 
 ## Notable
 

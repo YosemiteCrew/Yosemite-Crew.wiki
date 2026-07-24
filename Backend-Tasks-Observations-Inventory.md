@@ -23,7 +23,7 @@ The operational and pharmacy side of a practice: recurring/scheduled **tasks** (
 
 ## Models
 
-`task.ts`, `taskCompletion.ts`, `taskTemplate.ts`, `taskLibraryDefinition.ts`, `reminderJob.ts`, `observationToolDefinition.ts`, `inventory.ts` (exports `InventoryItemModel`), `adverse-event.ts`, `regulatory-authority.ts`.
+`observationToolDefinition.ts` and `inventory.ts` (now Prisma type re-exports — its `InventoryItemModel` export is an empty stub). Task, reminder, adverse-event, and regulatory-authority entities live solely in the Prisma schema since PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) removed their Mongoose models.
 
 ## Background jobs
 

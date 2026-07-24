@@ -7,12 +7,12 @@ What we test, at which layer, and the coverage bar. The gate that enforces it is
 | Layer | Tool | Where | Runs |
 |-------|------|-------|------|
 | **Unit / component** | Jest (+ React Testing Library on web) | every workspace | every PR (affected workspaces) |
-| **Web E2E** | Playwright | `apps/frontend/e2e` | every PR |
-| **Mobile E2E** | Detox | `apps/mobileAppYC/e2e` | on merge / nightly (heavier) |
+| **Web E2E** | Playwright | `apps/frontend/e2e` | frontend-path PRs (public smoke + a11y); the credentialed auth suite runs only on manual dispatch behind the `e2e` environment — see [#1869](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1869) |
+| **Mobile E2E** | Detox | `apps/mobileAppYC/e2e` | manual / local only (not wired into CI) |
 | **Accessibility** | jest-axe / axe-core | `apps/frontend` | every frontend PR |
 | **Visual regression** | Chromatic (Storybook) | components | on component change |
 
-Recommended CI order: unit first (fast feedback), then web E2E on each PR, then mobile E2E on merge/nightly.
+Recommended CI order: unit first (fast feedback), then the public web E2E jobs on frontend PRs; mobile E2E stays a manual/local pass for now.
 
 ## Coverage mandate
 
@@ -51,7 +51,7 @@ Full E2E setup (config/spec locations, how the Playwright and Detox harnesses la
 
 ## Accessibility testing
 
-Every new web component ships a jest-axe assertion (`expect(results).toHaveNoViolations()`), enforced by the `frontend-a11y` workflow. Manual regression checks that tooling can't automate (200% zoom, reflow, reduced motion) are in the [Accessibility](Accessibility) checklists.
+Every new web component ships a jest-axe assertion (`expect(results).toHaveNoViolations()`), enforced as part of the frontend Jest suite in the single-run CI pipeline (`ci.yaml`'s test stage — the former `frontend-a11y` workflow was folded in by PR [#1939](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1939)). Manual regression checks that tooling can't automate (200% zoom, reflow, reduced motion) are in the [Accessibility](Accessibility) checklists.
 
 ## Gotchas
 

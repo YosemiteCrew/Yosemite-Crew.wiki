@@ -30,14 +30,14 @@ Each component versions independently with **SemVer** plus a `-beta` pre-release
 1. Confirm CI is green on `main` for the commit you're about to tag.
 2. Pick the version per SemVer (breaking → major, new capability → minor, fix-only → patch), keeping `-beta` while pre-1.0.
 3. Tag with the component prefix: `git tag backend-v1.4.0-beta && git push origin backend-v1.4.0-beta`.
-4. If no GitHub Release exists for the tag, create one: `gh release create backend-v1.4.0-beta --title "backend v1.4.0-beta"`. The notes are filled in automatically (below).
+4. If no GitHub Release exists for the tag, create one: `gh release create backend-v1.4.0-beta --title "backend v1.4.0-beta"`. Write the notes by hand for now — automatic generation is pending PR [#1752](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1752) (below).
 5. Smoke-test the deployed/published artifact.
 
-## Release notes are generated, not hand-written
+## Release notes: generated, not hand-written (pending PR #1752)
 
-Commit messages are already enforced into `<type>(<scope>): <subject>` by commitlint and the PR-title gate, so every commit reaching `main` carries the structure a changelog needs. `cliff.toml` configures [git-cliff](https://git-cliff.org) to group commits by Conventional Commit type. A `release-notes.yml` workflow runs on every `*-v*` tag push: it finds the previous tag sharing the same component prefix, runs git-cliff over the range, and attaches the result to the GitHub Release (creating it first if needed). Nothing is committed back to `main`/`dev`.
+Commit messages are already enforced into `<type>(<scope>): <subject>` by commitlint and the PR-title gate, so every commit reaching `main` carries the structure a changelog needs. PR [#1752](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1752) (branch `docs/release-process`, **still open** — not yet on any merged branch) builds on that: `cliff.toml` configures [git-cliff](https://git-cliff.org) to group commits by Conventional Commit type, and a `release-notes.yml` workflow runs on every `*-v*` tag push — it finds the previous tag sharing the same component prefix, runs git-cliff over the range, and attaches the result to the GitHub Release (creating it first if needed). Nothing is committed back to `main`/`dev`. **Until #1752 merges, tagging produces no automatic notes — write them manually.**
 
-Preview locally before tagging:
+Once merged, preview locally before tagging (`cliff.toml` currently lives on the PR branch):
 
 ```bash
 git-cliff <previous-tag>..HEAD --config cliff.toml
@@ -45,12 +45,12 @@ git-cliff <previous-tag>..HEAD --config cliff.toml
 
 ## What this does not (yet) do
 
-- Backend / PIMS / mobile releases are still **manually tagged** — this automates the notes, not the decision of when/what to release or the artifact build/publish (except desktop).
+- Backend / PIMS / mobile releases are still **manually tagged** — #1752 (once merged) automates only the notes, not the decision of when/what to release or the artifact build/publish (except desktop).
 - `package.json` versions are not wired to tags — doing so would need per-app release automation (Changesets / release-please), left for a future ADR.
 
 ## Where to find release notes
 
-[GitHub Releases](https://github.com/YosemiteCrew/Yosemite-Crew/releases) — auto-generated from Conventional Commits on every tag push.
+[GitHub Releases](https://github.com/YosemiteCrew/Yosemite-Crew/releases) — currently created manually with `gh release create`; auto-generation from Conventional Commits on tag push arrives with PR [#1752](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1752).
 
 ## Related
 

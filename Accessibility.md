@@ -5,7 +5,7 @@ Accessibility is enforced in CI, not treated as a polish pass. The driver is the
 ## Target
 
 - **Floor: WCAG 2.1 AA.** **Goal: WCAG 2.2 AA.**
-- Enforced automatically on every frontend component via **jest-axe / axe-core** (the `frontend-a11y` workflow) plus required ARIA patterns for interactive elements, live-status regions, forms, tabs, dialogs, and data tables.
+- Enforced automatically on every frontend component via **jest-axe / axe-core** (jest-axe specs in the frontend Jest suite, run by the single-run CI pipeline; plus `@axe-core/playwright` in the `frontend-e2e` public a11y job) plus required ARIA patterns for interactive elements, live-status regions, forms, tabs, dialogs, and data tables.
 - **Color never carries meaning alone** — always paired with text or an icon.
 
 ## The canonical documents
