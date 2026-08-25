@@ -1,6 +1,6 @@
 # Desktop PIMS Shell
 
-`apps/desktop` (`@yosemite-crew/desktop`) is an **Electron** shell that wraps the web PIMS with native capabilities — offline sync, controlled-substance compliance, multi-tab, and a hardened security posture. The code under `apps/desktop/src` is canonical.
+`apps/desktop` (`@yosemite-crew/desktop`) is an **Electron** shell that wraps the web PIMS with native capabilities - offline sync, controlled-substance compliance, multi-tab, and a hardened security posture. The code under `apps/desktop/src` is canonical.
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ flowchart TB
 ## How it wraps the PIMS
 
 - Start URL and origin allowlist in `src/core/navigation-policy.ts`: `DEFAULT_START_URL = https://www.yosemitecrew.com/signin`, allowed origins = www + apex. Overridable via env (`YC_DESKTOP_START_URL`, `YC_DESKTOP_ALLOWED_ORIGINS`, …), fed by MDM config (`utils/mdm.ts`).
-- `classifyNavigation()` returns `internal | external | blocked`. External origins and **blocked paths (`/developers`, `/dev-docs`)** open in the system browser — the developer portal is deliberately pushed out of the desktop shell. `deepLinkToUrl()` maps `yosemitecrew://` deep links to internal routes only.
+- `classifyNavigation()` returns `internal | external | blocked`. External origins and **blocked paths (`/developers`, `/dev-docs`)** open in the system browser - the developer portal is deliberately pushed out of the desktop shell. `deepLinkToUrl()` maps `yosemitecrew://` deep links to internal routes only.
 - Multi-tab UI via `WebContentsView` with a 40px chrome strip (`tabbar.html`), split-view, and orientation control.
 
 ## Security posture
@@ -47,19 +47,19 @@ flowchart TB
 
 ## Offline-first and compliance
 
-- **Offline sync** (`sync/`): `offline-store.ts` (sql.js), `offline-cache.ts`, `sync-engine.ts`, `sync-queue.ts`, `sync-daemon.ts` — the desktop can operate and reconcile when disconnected.
-- **Controlled-substance / DEA compliance** (`compliance/`): `controlled-substance.ts`, `dea-registration.ts`, `dea-reminder.ts`, `dea-report.ts`, `dual-witness.ts`, `pmp-submission.ts`, `cs-export.ts`, `audit-log.ts`, `offline-audit-trail.ts` — regulatory features that benefit from a native, offline-capable client.
+- **Offline sync** (`sync/`): `offline-store.ts` (sql.js), `offline-cache.ts`, `sync-engine.ts`, `sync-queue.ts`, `sync-daemon.ts` - the desktop can operate and reconcile when disconnected.
+- **Controlled-substance / DEA compliance** (`compliance/`): `controlled-substance.ts`, `dea-registration.ts`, `dea-reminder.ts`, `dea-report.ts`, `dual-witness.ts`, `pmp-submission.ts`, `cs-export.ts`, `audit-log.ts`, `offline-audit-trail.ts` - regulatory features that benefit from a native, offline-capable client.
 - Telehealth launches are GetStream-only (`utils/telehealth.ts`), consistent with the [Stream Chat](Backend-Realtime-Chat-Jobs) stack.
 
 ## Build, packaging, release
 
 - **electron-builder** config inline in `package.json` (`appId com.yosemitecrew.pims`, `asar` on, `afterPack: apply-fuses.js`, `afterSign: notarize.js`, deep-link scheme `yosemitecrew`, GitHub publish). Targets: **Windows** NSIS + portable (x64), macOS dmg/zip (notarized), Linux AppImage/deb.
-- **Windows signing** via **Azure Trusted Signing** (`scripts/windows-trusted-sign.js`; publisherName `DuneXploration UG (haftungsbeschränkt)`).
-- **CI release** (`.github/workflows/desktop-release.yml`): pushing a `desktop-v*` tag builds, signs, and publishes a GitHub Release; `workflow_dispatch` produces a draft. `electron-updater` reads published Releases; channels (`beta`/`latest`) documented in `apps/desktop/RELEASE.md`. This is the only fully CI-automated release build ([Release Process](Release-Process)).
+- **Windows signing** via **Azure Artifact Signing** (the renamed Trusted Signing service; `scripts/windows-trusted-sign.js`).
+- **CI release** (`.github/workflows/desktop-release.yml`): pushing a semver **`v*` tag on `main`** builds, signs, and publishes a GitHub Release. A `verify` job fails the run unless the tag exactly equals `v` + the `apps/desktop/package.json` version and is reachable from `main` - electron-updater drops any release whose tag is not valid semver, so a prefixed tag would make the release invisible to the updater (the workflow header explains the whole scheme). Both platforms are built and signed - macOS with a Developer ID certificate plus notarization, Windows via Azure Artifact Signing - and the release stays a draft until both installers are attached, then flips public. `workflow_dispatch` produces a draft build for testing. `electron-updater` reads published Releases; channels (`beta`/`latest`) documented in `apps/desktop/RELEASE.md`. This is the only fully CI-automated release build ([Release Process](Release-Process)). A companion `desktop-e2e.yml` workflow runs the Playwright-Electron suite (`apps/desktop/tests/e2e`) on Windows and macOS when desktop paths change.
 
 ## Code quality (Sonar)
 
-`sonar-project.properties` (`projectKey yosemitecrew_Yosemite-Crew_Desktop`) excludes composition-root glue and `src/pages/**` from coverage. Two **intentionally deferred** `Web:S6819` smells remain — `role="dialog"` on two panels in `src/pages/tabbar.html` (a child `WebContentsView`, not a top-level document). See [Code Quality Gates](Code-Quality-Gates).
+`sonar-project.properties` (`projectKey yosemitecrew_Yosemite-Crew_Desktop`) excludes composition-root glue and `src/pages/**` from coverage. Two **intentionally deferred** `Web:S6819` smells remain - `role="dialog"` on two panels in `src/pages/tabbar.html` (a child `WebContentsView`, not a top-level document). See [Code Quality Gates](Code-Quality-Gates).
 
 ## Related
 

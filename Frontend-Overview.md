@@ -13,18 +13,18 @@
 
 Two route groups under `src/app/(routes)`:
 
-- **`(app)`** — authenticated PMS surfaces (`appointments`, `dashboard`, `finance`, `inventory`, `forms`, `tasks`, `chat`, `companions`, `organization`, `settings`, `developers/(portal)`, …). The group layout is an **async Server Component** that calls `await connection()` (forces dynamic rendering) and wraps children in `SessionInitializer`.
-- **`(public)`** — marketing, auth, and legal (`signin`, `signup`, `pricing`, `about`, `contact`, `pet-parents`, `pet-businesses`, `pms`, `trust-center`, `privacy-policy`, `accessibility`, …).
+- **`(app)`** - authenticated PMS surfaces (`appointments`, `dashboard`, `finance`, `inventory`, `forms`, `tasks`, `chat`, `companions`, `organization`, `settings`, `developers/(portal)`, …). The group layout is an **async Server Component** that calls `await connection()` (forces dynamic rendering) and wraps children in `SessionInitializer`.
+- **`(public)`** - marketing, auth, and legal (`signin`, `signup`, `pricing`, `about`, `contact`, `pet-parents`, `pet-businesses`, `pms`, `trust-center`, `privacy-policy`, `accessibility`, …).
 
 The root layout (`src/app/layout.tsx`) mounts global providers: `SkipLink`, `Cookies`, `PostHogBootstrap`/`PostHogUserSync`, `RouteAnnouncer`, loader overlays, `ToastProvider`.
 
 ## Feature-based source organization
 
-Business logic lives under `src/app/features/<domain>/` with a consistent shape — `pages/`, `components/`, `services/`, `hooks/`, `types/`, `lib/`, `constants/`, `utils/`, and a barrel `index.ts`. Route `page.tsx` files are thin wrappers that import a feature page component (e.g. `(public)/signin/page.tsx` → `features/auth/pages/SignIn/SignInPage`). ~30 feature domains exist.
+Business logic lives under `src/app/features/<domain>/` with a consistent shape - `pages/`, `components/`, `services/`, `hooks/`, `types/`, `lib/`, `constants/`, `utils/`, and a barrel `index.ts`. Route `page.tsx` files are thin wrappers that import a feature page component (e.g. `(public)/signin/page.tsx` → `features/auth/pages/SignIn/SignInPage`). ~30 feature domains exist as of 2026-08, including a newer `federation/` domain (a clinic network directory - `NetworkDirectory`, `federationService`) behind the `(app)/network` route.
 
 ## State: Zustand
 
-One store per domain under `src/app/stores/` (26 stores: `authStore`, `orgStore`, `appointmentStore`, `appointmentWorkspaceStore`, `taskStore`, `inventoryStore`, `invoiceStore`, …), created with `create<T>()` and named `useXxxStore`. The normalized convention is `xById: Record<string,T>` + `idsByOrgId` + `status` + `error` + `lastFetchedAt`, with selectors like `getTasksByOrgId`. `orgStore` persists via `persist`/`createJSONStorage`. Store-facing hooks live in `src/app/hooks/` (`useAppointments`, `useTask`, `useInvoices`, `usePermissions`, …).
+One store per domain under `src/app/stores/` (~27 files as of 2026-08: `authStore`, `orgStore`, `appointmentStore`, `appointmentWorkspaceStore`, `taskStore`, `inventoryStore`, `invoiceStore`, `universalSearchStore`, `revampCatalogStore`, `integrationStore`, `signingOverlayStore`, `subscriptionStore`, `routeLoaderStore`, …), created with `create<T>()` and named `useXxxStore`. The normalized convention is `xById: Record<string,T>` + `idsByOrgId` + `status` + `error` + `lastFetchedAt`, with selectors like `getTasksByOrgId`. `orgStore` persists via `persist`/`createJSONStorage`. Store-facing hooks live in `src/app/hooks/` (`useAppointments`, `useTask`, `useInvoices`, `usePermissions`, …).
 
 ## API layer
 
@@ -32,11 +32,11 @@ One store per domain under `src/app/stores/` (26 stores: `authStore`, `orgStore`
 
 ## Design system (`src/app/ui`)
 
-A barrel (`src/app/ui/index.ts`) re-exports primitives with typed props — `Button` (variant-delegating to `Primary`/`Secondary`/`Delete`), `Text`, `Stack`, `Card`, `Badge`, `Input` — plus namespaced groups `Inputs`, `Filters`, `Cards`, `Tables`, `Overlays`, `Layout`, `Primitives`. Each primitive ships `*.stories.tsx` (Storybook 9 + a11y addon). Tokens are CSS-variable-driven in `src/app/globals.css` (custom `Satoshi Variable` font; token reference in `ui/tokens.md`). See [Design System and Tokens](Design-System-and-Tokens).
+A barrel (`src/app/ui/index.ts`) re-exports primitives with typed props - `Button` (variant-delegating to `Primary`/`Secondary`/`Delete`), `Text`, `Stack`, `Card`, `Badge`, `Input` - plus namespaced groups `Inputs`, `Filters`, `Cards`, `Tables`, `Overlays`, `Layout`, `Primitives`. Each primitive ships `*.stories.tsx` (Storybook 10 + a11y addon). Tokens are CSS-variable-driven in `src/app/globals.css` (custom `Satoshi Variable` font; token reference in `ui/tokens.md`). See [Design System and Tokens](Design-System-and-Tokens).
 
 ## Security: nonce CSP
 
-`src/middleware.ts` applies a **per-request nonce CSP** to `(app)` routes (`STRICT_CSP_PATH_PREFIXES`) with **no** `'unsafe-inline'`; all other paths (public/marketing) get `allowInlineScripts: true`. This is why the `(app)` layout forces dynamic rendering — a per-request nonce can't be baked into a static page. `src/securityHeaders.ts` builds the CSP (allowlisting Stripe, Cal.com, PostHog, Stream, S3/CloudFront, Documenso, IDEXX/Merck iframes) and other headers. See [Frontend: Public and Marketing Pages](Frontend-Public-and-Marketing-Pages).
+`src/middleware.ts` applies a **per-request nonce CSP** to `(app)` routes (`STRICT_CSP_PATH_PREFIXES`, which now also covers the `/network` federation surface) with **no** `'unsafe-inline'`; all other paths (public/marketing) get `allowInlineScripts: true`. This is why the `(app)` layout forces dynamic rendering - a per-request nonce can't be baked into a static page. `src/securityHeaders.ts` builds the CSP (allowlisting Stripe, Cal.com, PostHog, Stream, S3/CloudFront, Documenso, IDEXX/Merck iframes) and other headers. See [Frontend: Public and Marketing Pages](Frontend-Public-and-Marketing-Pages).
 
 ## "Realtime" on the web
 

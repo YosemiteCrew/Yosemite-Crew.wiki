@@ -1,14 +1,16 @@
 # Design System and Tokens
 
-How the UI stays consistent and on-brand across web and mobile. The token layer lives in **`packages/design-tokens`**; the umbrella plan is [Frontend Convergence](Plans-Frontend-Convergence).
+How the UI stays consistent and on-brand across web and mobile. The live token layer is CSS-variable-driven in the web app (`apps/frontend/src/app/globals.css`) with a parallel palette on mobile (`apps/mobileAppYC/src/theme/colors.ts`); the umbrella plan is [Frontend Convergence](Plans-Frontend-Convergence).
 
-## One token vocabulary, two platforms
+## Where the tokens actually live
 
-`packages/design-tokens` is the single source of styling primitives (color, type, spacing, radii) consumed by both the web app and the mobile app, so the two can't drift apart on brand. Web components read semantic tokens; mobile maps the same tokens through its theming layer. See [Shared Packages](Shared-Packages).
+- **Web (source of truth):** `apps/frontend/src/app/globals.css` - the `:root` warm-bone light layer plus the `html[data-theme='dark']` espresso overrides. The live brand blue is `#257bed`. A per-component token reference sits beside the design system at `apps/frontend/src/app/ui/tokens.md`.
+- **Mobile:** `apps/mobileAppYC/src/theme/colors.ts` defines the app's own warm-bone light and espresso dark palettes, read through `src/shared/hooks/useTheme.ts`. `src/theme/semanticTokens.ts` is a hand-maintained naming approximation that application code does not import (its own header says so, and warns that it drifts) - it is not a binding to any shared contract.
+- **`packages/design-tokens` is not the source of truth.** The package exists but is unbuilt and unconsumed: its `package.json` entry points target a `dist/` output that no workflow ever builds, no app source imports it (the web app declares it as a workspace devDependency but never uses it), and its palette is stale (brand `#247aed`, pure-white surfaces - both superseded by the warm-bone layer). Treat it as a known cleanup item, not a dependency; the one CI reference left is `.github/workflows/chromatic.yml`, which still lists the package as a path trigger/external. See [Shared Packages](Shared-Packages).
 
 ## The warm-bone redesign
 
-The visual overhaul — internally the **"warm-bone"** palette — has substantially landed across every surface:
+The visual overhaul - internally the **"warm-bone"** palette - is live across web, mobile, desktop, and the transactional emails (the email templates moved onto it in 2026-08). The initial rollout landed via:
 
 | Surface | Landed via | Epic |
 |---------|-----------|----------------------|
@@ -16,11 +18,11 @@ The visual overhaul — internally the **"warm-bone"** palette — has substanti
 | Mobile app | foundation PR [#1792](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1792) (merged 2026-07-20) | [#1791](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1791) |
 | Public marketing site | PR [#1773](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1773) (merged 2026-07-18), follow-ups [#1876](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1876)/[#1877](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1877)/[#1878](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1878) | [#1772](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1772) |
 
-These share a common token foundation. A few themes that recur in the work:
+These share the same palette and conventions, carried per app rather than through a shared package (see above). A few themes that recur in the work:
 
-- **Theme foundation first, then ripple.** A shared token layer lands, then components swap to it (e.g. via a `useTheme` hook on mobile) so the change propagates rather than being re-implemented per screen.
+- **Theme foundation first, then ripple.** Each app's token layer lands first, then components swap to it (e.g. via the `useTheme` hook on mobile) so the change propagates rather than being re-implemented per screen.
 - **Dark mode shipped** with the redesign: the web PIMS ships light + dark (PR [#1799](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1799)), and mobile dark mode is live (espresso dark, `useTheme` returns `darkModeLocked: false` since PR [#1792](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1792)).
-- **Static routes and CSP:** on the web app, a nonce-based CSP breaks statically-generated public routes (no per-request nonce in pre-rendered scripts) — those routes keep `unsafe-inline`; app routes get the nonce/pre-paint treatment. Playwright's public suite catches regressions unit tests miss.
+- **Static routes and CSP:** on the web app, a nonce-based CSP breaks statically-generated public routes (no per-request nonce in pre-rendered scripts) - those routes keep `unsafe-inline`; app routes get the nonce/pre-paint treatment. Playwright's public suite catches regressions unit tests miss.
 
 ## Component library and Storybook
 

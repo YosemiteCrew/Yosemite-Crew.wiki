@@ -8,7 +8,7 @@ A curated backlog of larger capabilities, filed as GitHub issues under the **`fu
 
 | # | Item | Area |
 |---|------|------|
-| [1670](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1670) | Universal Search | PMS / App / Backend |
+| [1670](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1670) | Universal Search | PMS / App / Backend - **partially shipped**: the web PIMS has a universal-search palette ([`UniversalSearchPalette.tsx`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/apps/frontend/src/app/ui/layout/UniversalSearch/UniversalSearchPalette.tsx)) backed by scoped backend search routes ([`search.router.ts`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/apps/backend/src/routers/search.router.ts)); the issue stays open for the full cross-surface scope |
 | [1669](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1669) | Caching Strategy | Cloud / Backend |
 | [1668](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1668) | Mailing Service Migration | Backend |
 | [1667](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1667) | DICOM SR to HL7 / Imaging Interop | Backend / fhirtypes |
@@ -23,13 +23,13 @@ A curated backlog of larger capabilities, filed as GitHub issues under the **`fu
 | [1657](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1657) | Delete / Transfer Ownership | PMS / Superadmin / Backend |
 | [1656](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1656) | Subscription Exhaustion UI | PMS / Backend |
 | [1655](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1655) | Chat and Video | PMS / App / Backend |
-| [1654](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1654) | Referrals | PMS / Backend |
+| [1654](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1654) | Referrals | PMS / Backend - **partially shipped**: referral letters landed in the backend ([`referral-letter.service.ts`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/apps/backend/src/services/referral-letter.service.ts) with controller/router); the issue stays open for the broader referral workflow |
 | [1653](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1653) | Insurance | PMS / Backend |
 | [1652](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1652) | Appointment Triaging / Smart Routing | PMS / Backend |
 | [1651](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1651) | Waiting Room | PMS / Backend |
 | [1650](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1650) | Triage Screen | PMS / Backend |
-| [1649](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1649) | Apple Wallet / Google Wallet Companion Pass | App / Backend |
-| [1648](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1648) | Digital Pet Passport | PMS / App / Backend — **now in progress** |
+| [1649](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1649) | Apple Wallet / Google Wallet Companion Pass | App / Backend - **substantially shipped** as part of the pet-passport work ([`wallet-pass.service.ts`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/apps/backend/src/services/wallet-pass.service.ts) covers both Apple and Google passes); the issue is still open |
+| [1648](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1648) | Digital Pet Passport | PMS / App / Backend - **shipped**: PR [#1675](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1675) merged 2026-08-18, issue closed |
 
 ## Notable clusters
 

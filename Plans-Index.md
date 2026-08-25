@@ -6,17 +6,19 @@ Engineering plans and implementation guides live in [`docs/plans/`](https://gith
 
 ## Plans by theme
 
-| Theme | What it covers |
-|-------|----------------|
-| **[Payments and Currency](Plans-Payments-and-Currency)** | Multi-currency (EUR/USD/GBP) across backend, web, mobile; invoice linking for mobile-booked appointments. |
-| **[Authentication](Plans-Authentication)** | SuperTokens migration ([ADR-0003](ADR-0003-Auth-Boundary-SuperTokens)); passkeys, MFA/2FA for the web PIMS. |
-| **[Support Chat](Plans-Support-Chat)** | A Stream-based support channel connecting PMS/mobile users to Superadmin support. |
-| **[Companion and Clinical History](Plans-Companion-and-Clinical-History)** | A unified, org-scoped medical-history timeline (backend + frontend). |
-| **[Clinical Terms / SOAP](Plans-Clinical-Terms-SOAP)** | Inline clinical-term autocomplete in the SOAP form. |
-| **[PMS Documents](Plans-PMS-Documents)** | Carry newly captured document metadata through the create path. |
-| **[Mobile App Update](Plans-Mobile-App-Update)** | Remote force/optional app-update policy. |
-| **[Super Admin](Plans-Super-Admin)** | A production-grade multi-tenant governance/admin app. |
-| **[Frontend Convergence](Plans-Frontend-Convergence)** | Normalize the design system and converge web/mobile tokens. |
+All 18 files currently in [`docs/plans/`](https://github.com/YosemiteCrew/Yosemite-Crew/tree/main/docs/plans) map into these theme rows (multi-file workstreams such as currency and companion history are grouped into a single row).
+
+| Theme | What it covers | Repo file(s) |
+|-------|----------------|--------------|
+| **[Payments and Currency](Plans-Payments-and-Currency)** | Multi-currency (EUR/USD/GBP) across backend, web, mobile; invoice linking for mobile-booked appointments. | [`currency-backend-stripe-implementation-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/currency-backend-stripe-implementation-guide.md) · [`currency-frontend-web-implementation-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/currency-frontend-web-implementation-guide.md) · [`currency-mobile-implementation-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/currency-mobile-implementation-guide.md) · [`backend-invoice-linking-for-mobile-booked-appointments.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/backend-invoice-linking-for-mobile-booked-appointments.md) |
+| **[Authentication](Plans-Authentication)** | SuperTokens migration ([ADR-0003](ADR-0003-Auth-Boundary-SuperTokens)); passkeys, MFA/2FA for the web PIMS. | [`supertokens-migration.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/supertokens-migration.md) · [`supertokens-frontend-handover.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/supertokens-frontend-handover.md) · [`supertokens-mobile-handover.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/supertokens-mobile-handover.md) · [`pms-web-passkey-mfa-2fa-implementation-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/pms-web-passkey-mfa-2fa-implementation-guide.md) |
+| **[Support Chat](Plans-Support-Chat)** | A Stream-based support channel connecting PMS/mobile users to Superadmin support. | [`backend-support-chat-engineering-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/backend-support-chat-engineering-guide.md) · [`pms-mobile-support-chat-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/pms-mobile-support-chat-guide.md) · [`superadmin-support-chat-from-scratch-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/superadmin-support-chat-from-scratch-guide.md) |
+| **[Companion and Clinical History](Plans-Companion-and-Clinical-History)** | A unified, org-scoped medical-history timeline (backend + frontend). | [`companion-history-backend-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/companion-history-backend-guide.md) · [`companion-history-frontend-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/companion-history-frontend-guide.md) |
+| **[Clinical Terms / SOAP](Plans-Clinical-Terms-SOAP)** | Inline clinical-term autocomplete in the SOAP form. | [`clinical-terms-soap-frontend-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/clinical-terms-soap-frontend-guide.md) |
+| **[PMS Documents](Plans-PMS-Documents)** | Carry newly captured document metadata through the create path. | [`pms-document-backend-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/pms-document-backend-guide.md) |
+| **[Mobile App Update](Plans-Mobile-App-Update)** | Remote force/optional app-update policy. | [`mobile-app-update-backend-guide.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/mobile-app-update-backend-guide.md) |
+| **[Super Admin](Plans-Super-Admin)** | A production-grade multi-tenant governance/admin app. **Superseded** - the shipped [SuperAdmin](SuperAdmin) app diverged from this design (Next.js + SuperTokens rather than the plan's stack); the plan is kept as a historical design document. | [`super-admin-production-grade-plan.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/super-admin-production-grade-plan.md) |
+| **[Frontend Convergence](Plans-Frontend-Convergence)** | Normalize the design system and converge web/mobile tokens. | [`frontend-platform-convergence-plan.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/plans/frontend-platform-convergence-plan.md) |
 
 ## How these relate to the roadmap
 

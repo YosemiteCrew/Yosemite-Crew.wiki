@@ -2,7 +2,7 @@
 
 An **ADR** captures a single architectural decision: the context that forced it, the decision itself, and the trade-offs accepted. It exists so a new contributor can understand *why* the code looks the way it does without reverse-engineering it from git blame.
 
-> **Canonical source:** [`docs/adr/`](https://github.com/YosemiteCrew/Yosemite-Crew/tree/main/docs/adr) in the main repo. Each ADR below mirrors its repo file for browsability; if the two differ, the repo file wins. ADRs still in an open PR link to their branch until they merge to `main`.
+> **Canonical source:** [`docs/adr/`](https://github.com/YosemiteCrew/Yosemite-Crew/tree/main/docs/adr) in the main repo. Each ADR below mirrors its repo file for browsability; if the two differ, the repo file wins. ADRs still in an open PR link to that PR until they merge to `main`.
 
 ## When to write one
 
@@ -21,11 +21,11 @@ Skip it for anything a code review can fully capture on its own: a new utility f
 
 | # | Title | Status | Date |
 |---|-------|--------|------|
-| [0001](ADR-0001-Postgres-Prisma) | Postgres + Prisma as the target source of truth | Accepted (migration in progress) | 2026-06-07 |
+| [0001](ADR-0001-Postgres-Prisma) | Postgres + Prisma as the target source of truth | Accepted (migration complete - exit criteria met by [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819), 2026-07-18) | 2026-06-07 |
 | [0002](ADR-0002-Stripe-Direct-Charges) | Stripe Standard Connect with direct charges; clinic as merchant of record | Accepted | 2026-06-25 |
-| [0003](ADR-0003-Auth-Boundary-SuperTokens) | Provider-neutral auth boundary with SuperTokens as the first adapter | Proposed (PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763)) | 2026-07-02 |
-| [0004](ADR-0004-Developer-Tenant-Data-Residency) | Single declared region for developer tenants, with a region field for later | Proposed (PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788)) | 2026-07-07 |
-| [0005](ADR-0005-AI-Editing-Agent-Security) | Security model for the Tier 1 in-browser AI editing agent | Proposed (PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788)) | 2026-07-07 |
+| [0003](ADR-0003-Auth-Boundary-SuperTokens) | Provider-neutral auth boundary with SuperTokens as the first adapter | Accepted (implemented via PR [#1763](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1763), merged 2026-07-16) | 2026-07-02 |
+| [0004](ADR-0004-Developer-Tenant-Data-Residency) | Single declared region for developer tenants, with a region field for later | Proposed on open PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788) - not yet in `docs/adr/` on `main` or `dev` | 2026-07-07 |
+| [0005](ADR-0005-AI-Editing-Agent-Security) | Security model for the Tier 1 in-browser AI editing agent | Proposed on open PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788) - not yet in `docs/adr/` on `main` or `dev` | 2026-07-07 |
 
 ## Index — SuperAdmin (separate repo)
 

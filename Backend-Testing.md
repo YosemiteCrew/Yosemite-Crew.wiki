@@ -5,7 +5,7 @@ How the backend is tested. General strategy: [Testing Strategy](Testing-Strategy
 ## Runner and layout
 
 - **Jest via `ts-jest`**, `testEnvironment: node`, config `apps/backend/jest.config.cjs` (`isolatedModules: true`, `diagnostics: false` for speed). Scripts: `pnpm test` (`jest`), `pnpm test:coverage`.
-- Tests live under **`apps/backend/test/`** (`roots: ["<rootDir>/test"]`), mirroring `src/`: `test/routers` (~30), `test/controllers` (~40), `test/services` (~89), plus `test/models`, `middlewares`, `config`, `auth`, `labs`, `integrations`, `queues`, `utils`, `pdf`, `scripts`, `types`, and `test/app.test.ts` — **~234 test files** total (`testMatch: **/?(*.)+(spec|test).ts`).
+- Tests live under **`apps/backend/test/`** (`roots: ["<rootDir>/test"]`), mirroring `src/`: `test/routers`, `test/controllers`, `test/services` (the largest three), plus `test/models`, `middlewares`, `config`, `auth`, `labs`, `integrations`, `queues`, `utils`, `pdf`, `scripts`, `types`, and `test/app.test.ts` - **~437 test files as of 2026-08** (`testMatch: **/?(*.)+(spec|test).ts`).
 
 ## Setup
 

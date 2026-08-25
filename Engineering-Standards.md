@@ -4,7 +4,7 @@ Repository-wide quality standards. **[docs/engineering-standards.md](https://git
 
 ## Toolchain baseline
 
-- **Node.js 20.x** (see `.nvmrc`)
+- **Node.js 22** - [`.nvmrc`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/.nvmrc) is the authoritative source for the Node version (the canonical doc above still says 20.x; the repo's `.nvmrc` wins)
 - **pnpm** workspace package manager (`pnpm@8.15.6` — never `npm`/`yarn`)
 - **Turborepo** task orchestration
 

@@ -16,6 +16,7 @@
 - [Authentication and Identity](Authentication-and-Identity)
 - [Payments Architecture](Payments-Architecture)
 - [Realtime and Notifications](Realtime-and-Notifications)
+- [ActivityPub Federation](ActivityPub-Federation)
 - [FHIR and Interoperability](FHIR-and-Interoperability)
 - [Multi-Tenancy and RBAC](Multi-Tenancy-and-RBAC)
 - [Shared Packages](Shared-Packages)

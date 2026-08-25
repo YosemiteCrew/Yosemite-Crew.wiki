@@ -12,7 +12,7 @@ How changes are proposed, reviewed, and land. This page fans out to the canonica
 
 ## Branch model
 
-`dev` (integration, PR target) → `main` (release-ready). Branch from `dev`, open PRs against `dev`. Full detail: [Release Process](Release-Process).
+`dev` (integration, PR target) → `main` (release-ready). Branch from `dev`, open PRs against `dev`. The model is machine-enforced: `promotion-guard.yml` only allows `dev` as the head for PRs into `main` (bot PRs are auto-retargeted at `dev`; humans can override with the `main-direct` label), and `back-merge.yml` opens a back-merge PR into `dev` on every push to `main`. Full detail: [Release Process](Release-Process).
 
 ## How a change lands
 

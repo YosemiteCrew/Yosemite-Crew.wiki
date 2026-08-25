@@ -19,7 +19,7 @@ Conversations run on **Stream Chat**, not a home-grown socket layer:
 - The backend `chat.service.ts` uses `StreamChat.getInstance` to provision users and channels; the mobile app uses `stream-chat-react-native`.
 - **Appointment-scoped channels** are windowed by appointment status (chat opens/closes around the visit lifecycle). There's also a **network/colleague chat** and shared-entity chat.
 - Stream calls back into the backend at a raw-body webhook `/v1/chat/webhooks/stream` (`ChatWebhookController.handleStreamEvent`).
-- Upload safety: `config/stream-upload-policy.ts` pushes a blocked-extension allowlist to Stream at boot; attachments are virus-scanned (`attachmentScanner.service.ts`, VirusTotal).
+- Upload safety: `config/stream-upload-policy.ts` pushes a blocked-extension allowlist to Stream at boot; attachments are virus-scanned (`attachmentScanner.service.ts`, VirusTotal). Enforcement of the blocklist against Stream was fixed in PR [#2431](https://github.com/YosemiteCrew/Yosemite-Crew/pull/2431) - it was previously configured but not applied.
 
 The [Support Chat plans](Plans-Support-Chat) add a dedicated `SUPPORT` session type on this same Stream infrastructure.
 
@@ -27,6 +27,7 @@ The [Support Chat plans](Plans-Support-Chat) add a dedicated `SUPPORT` session t
 
 - **Mobile:** server-side `firebase-admin` sends FCM messages; the device presents them with **Notifee**, routing taps via a `yc://` deep-link scheme. Setup and entry points: [Notifications Setup](Notifications-Setup).
 - **Backend:** `notification.service.ts` + `deviceToken.service.ts` manage tokens and dispatch; templates in `notificationTemplates.ts`; email via AWS SES/Pinpoint.
+- **Care-reminder emails** carry opt-out/unsubscribe handling since PR [#2419](https://github.com/YosemiteCrew/Yosemite-Crew/pull/2419), with a recipient-level opt-out stored in the database.
 
 ## Background automation: BullMQ
 

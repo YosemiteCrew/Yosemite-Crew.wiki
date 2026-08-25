@@ -35,7 +35,7 @@ What Yosemite Crew is, for whom, and the language we use.
 ### Architecture
 How the system fits together and why.
 - **[Architecture Overview](Architecture-Overview)** — the monorepo map and request flow.
-- [Data Layer](Data-Layer-and-Persistence) · [Auth & Identity](Authentication-and-Identity) · [Payments](Payments-Architecture) · [Realtime & Notifications](Realtime-and-Notifications) · [FHIR & Interoperability](FHIR-and-Interoperability) · [Multi-Tenancy & RBAC](Multi-Tenancy-and-RBAC) · [Shared Packages](Shared-Packages).
+- [Data Layer](Data-Layer-and-Persistence) · [Auth & Identity](Authentication-and-Identity) · [Payments](Payments-Architecture) · [Realtime & Notifications](Realtime-and-Notifications) · [ActivityPub Federation](ActivityPub-Federation) · [FHIR & Interoperability](FHIR-and-Interoperability) · [Multi-Tenancy & RBAC](Multi-Tenancy-and-RBAC) · [Shared Packages](Shared-Packages).
 
 ### Applications
 Per-app, per-subsystem deep dives.

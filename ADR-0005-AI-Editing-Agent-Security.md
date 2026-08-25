@@ -1,10 +1,10 @@
 # ADR-0005. Security model for the Tier 1 in-browser AI editing agent
 
-> **Canonical source:** [`docs/adr/0005-ai-editing-agent-security-model.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/feat/dev-portal-phase2-foundations/docs/adr/0005-ai-editing-agent-security-model.md) (currently on branch `feat/dev-portal-phase2-foundations`, PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788); moves to `main` on merge) — this page mirrors it; if the two differ, the repo file wins.
+> **Canonical source:** `docs/adr/0005-ai-editing-agent-security-model.md`, proposed on the still-open PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788) and **not yet merged** - the file does not yet exist in `docs/adr/` on `main` or `dev`, so read it via [the PR's files](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788/files). This page mirrors the proposed text; if the two differ, the PR version wins.
 >
 > See also: [Developer Portal](Developer-Portal) · [ADR-0003](ADR-0003-Auth-Boundary-SuperTokens) · [ADR Index](ADR-Index).
 
-**Status:** Proposed
+**Status:** Proposed (open PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788), not yet merged)
 **Date:** 2026-07-07
 
 ## Context

@@ -37,9 +37,10 @@ packages/
   fhir/          FHIR R4 converters and compatibility helpers
   fhirtypes/     FHIR type definitions
   auth/          Shared auth helpers
-  types/         Shared TypeScript types (incl. the realtime event contract)
+  types/         Shared TypeScript types
   lib/           Shared errors and reusable utilities
-  design-tokens/ Shared design tokens (web + mobile)
+  design-tokens/ Semantic design tokens - declared but currently unbuilt and unconsumed;
+                 the live web tokens are CSS custom properties in apps/frontend/src/app/globals.css
 ```
 
 Full build tooling and workspace commands: [CONTRIBUTING.md](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/CONTRIBUTING.md) and [monorepo-ops](Getting-Started). Per-app deep dives: [Backend](Backend-Overview) · [Frontend](Frontend-Overview) · [Mobile](Mobile-Overview) · [Desktop](Desktop-PIMS-Shell) · [Developer Portal](Developer-Portal).
@@ -50,8 +51,9 @@ Full build tooling and workspace commands: [CONTRIBUTING.md](https://github.com/
 - **Backend:** Node.js + Express, layered Router → Controller → Service → Model, Zod validation, Winston logging, BullMQ jobs. See [Backend Overview](Backend-Overview).
 - **Database:** PostgreSQL via Prisma (Supabase-hosted managed Postgres; accessed through the connection string, no Supabase SDK). The legacy MongoDB store was retired — its migration scaffold was removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18). See [Data Layer](Data-Layer-and-Persistence) and [ADR-0001](ADR-0001-Postgres-Prisma).
 - **Web:** Next.js + React, Zustand for state. **Mobile:** React Native, Redux Toolkit.
-- **Realtime:** Redis Pub/Sub event bus → Socket.IO (web) + FCM (mobile). See [Realtime and Notifications](Realtime-and-Notifications).
-- **Infra:** AWS; Redis for cache and the event bus/queues.
+- **Realtime:** chat via Stream Chat, push via FCM, time-based automation via BullMQ over Redis. A Redis Pub/Sub + Socket.IO org-event bus for browser live-sync is a **proposed design** documented in [`docs/guide/realtime-backend.md`](https://github.com/YosemiteCrew/Yosemite-Crew/blob/main/docs/guide/realtime-backend.md) (which also carries the shared event contract) - not current behavior. See [Realtime and Notifications](Realtime-and-Notifications).
+- **Federation:** clinic-to-clinic networking over **ActivityPub** - backend protocol services, HTTP-signature crypto, a frontend network directory at `/network`, and federation tables with row-level security. See [ActivityPub Federation](ActivityPub-Federation).
+- **Infra:** AWS; Redis for cache and queues.
 
 ## Request flow (simplified)
 
@@ -77,6 +79,7 @@ flowchart LR
     STRIPE[Stripe Connect<br/>clinic accounts]
     STREAM[Stream Chat]
     FCM[FCM push]
+    FED[Remote clinic instances<br/>ActivityPub federation]
 
     FE --> API
     MOB --> API
@@ -89,6 +92,7 @@ flowchart LR
     STREAM --> MOB
     API --> FCM --> MOB
     API --> JOBS --> REDIS
+    API <--> FED
 ```
 
 ## How the pieces connect
@@ -96,6 +100,7 @@ flowchart LR
 - **The backend is the single source of business logic.** Web, mobile, desktop, and third-party developer apps are all clients of the same API. Clinical and financial rules live server-side, never in a client.
 - **Postgres/Prisma is the sole system of record.** The incremental migration from MongoDB completed, and its dual-write/read-switch scaffold was removed in PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18) ([ADR-0001](ADR-0001-Postgres-Prisma); follow-ups tracked in [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818)).
 - **Chat runs on Stream Chat, push on FCM, and background automation on BullMQ** (Redis-backed). A Redis/Socket.IO org-event bus for browser live-sync is designed but not yet wired ([Realtime](Realtime-and-Notifications)).
+- **Clinics federate with each other over ActivityPub.** Verified clinics discover peers, follow each other, and exchange referrals across instances - a backend protocol subsystem (`activitypub.service.ts`, `activitypub-crypto.service.ts`, `activitypub.router.ts`), a frontend network directory (`features/federation`, `/network`), and federation tables with row-level security ([ActivityPub Federation](ActivityPub-Federation)).
 - **Money never touches the platform** — clinics are the merchant of record on their own Stripe accounts ([ADR-0002](ADR-0002-Stripe-Direct-Charges)).
 
 ## Related repositories
@@ -106,4 +111,4 @@ flowchart LR
 
 - [Getting Started](Getting-Started) — run it locally.
 - [ADR Index](ADR-Index) — why it is built this way.
-- [Data Layer](Data-Layer-and-Persistence) · [Auth & Identity](Authentication-and-Identity) · [Payments](Payments-Architecture) · [Realtime](Realtime-and-Notifications) · [FHIR](FHIR-and-Interoperability) · [Multi-Tenancy & RBAC](Multi-Tenancy-and-RBAC) · [Shared Packages](Shared-Packages).
+- [Data Layer](Data-Layer-and-Persistence) · [Auth & Identity](Authentication-and-Identity) · [Payments](Payments-Architecture) · [Realtime](Realtime-and-Notifications) · [ActivityPub Federation](ActivityPub-Federation) · [FHIR](FHIR-and-Interoperability) · [Multi-Tenancy & RBAC](Multi-Tenancy-and-RBAC) · [Shared Packages](Shared-Packages).

@@ -23,7 +23,7 @@ Claude Code users get the same rules structured as skills in `.claude/skills/`.
 2. Keep code, tests, and docs in sync; for any behavior/contract change, add or update **targeted tests in the same batch**.
 3. Before every checkpoint, run and **report** lint + type-check + targeted tests for each touched workspace — never fabricate or omit results.
 4. When resuming interrupted work, inspect `git status` first and preserve uncommitted changes unless told otherwise.
-5. Prefer targeted Jest runs (`--testPathPattern`); full runs only when explicitly needed.
+5. Prefer targeted Jest runs (`--testPathPatterns` - plural since Jest 30); full runs only when explicitly needed.
 6. Respect the [coverage mandate](Testing-Strategy) (new files ≥ 90%).
 7. Never commit secrets; never add co-author/signature lines; never use `--no-verify`.
 

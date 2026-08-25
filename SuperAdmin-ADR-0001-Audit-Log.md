@@ -1,6 +1,6 @@
 # SuperAdmin ADR-0001. Audit log persisted in SuperTokens UserMetadata (no dedicated DB, no CAS)
 
-> **Canonical source:** [`docs/adr/0001-audit-log-on-supertokens-usermetadata.md`](https://github.com/YosemiteCrew/SuperAdmin/blob/docs/audit-log-adr/docs/adr/0001-audit-log-on-supertokens-usermetadata.md) in the **[SuperAdmin](https://github.com/YosemiteCrew/SuperAdmin) repo** (currently on branch `docs/audit-log-adr`, PR [#102](https://github.com/YosemiteCrew/SuperAdmin/pull/102); moves to `main` on merge) — this page mirrors it; if the two differ, the repo file wins.
+> **Canonical source:** [`docs/adr/0001-audit-log-on-supertokens-usermetadata.md`](https://github.com/YosemiteCrew/SuperAdmin/blob/main/docs/adr/0001-audit-log-on-supertokens-usermetadata.md) in the **[SuperAdmin](https://github.com/YosemiteCrew/SuperAdmin) repo** (merged to `main` via PR [#102](https://github.com/YosemiteCrew/SuperAdmin/pull/102), 2026-07-16) - this page mirrors it; if the two differ, the repo file wins.
 >
 > This documents a decision in the **SuperAdmin** codebase, a separate repository with its own ADR log. It lives in this wiki because SuperAdmin has no wiki of its own and the decision is relevant to the wider platform's audit posture. See [SuperAdmin](SuperAdmin) and [ADR Index](ADR-Index).
 

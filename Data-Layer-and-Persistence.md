@@ -9,26 +9,11 @@ How Yosemite Crew stores data, and the migration that reshaped it. The **decisio
 - **Hosting:** the managed Postgres runs on **Supabase**, but the app talks to it as plain Postgres through the `DATABASE_URL` connection string — there is **no Supabase SDK** and no Supabase-specific coupling. Swapping the host is a connection-string change.
 - **Client pattern:** a single `PrismaClient` singleton (guarded against hot-reload duplication in development) is shared across the backend.
 
-## The retired store: MongoDB (removed)
+## The retired store: MongoDB (fully gone)
 
-The backend originally persisted everything in **MongoDB via Mongoose**. That store is now **fully retired**: PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18) deleted the dual-write/read-switch scaffold, the Mongo connection code (`apps/backend/src/config/db.ts`), all 29 remaining Mongoose models, and the `mongoose` dependency from `apps/backend/package.json`. **PostgreSQL + Prisma is the sole system of record.** Issue [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818) stays open only for follow-ups.
+The backend originally persisted everything in **MongoDB via Mongoose**. That store is now **fully retired - code and infrastructure**: PR [#1819](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1819) (merged 2026-07-18) deleted the dual-write/read-switch scaffold, the Mongo connection code, all remaining Mongoose models, and the `mongoose` dependency, and the backing MongoDB cluster has since been decommissioned entirely. **PostgreSQL + Prisma is the sole system of record.** Issue [#1818](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1818) stays open only for follow-ups.
 
-### How the migration worked (historical)
-
-During the transition, a MongoDB connection was only opened when `READ_FROM_POSTGRES` was **not** `"true"`; individual services checked that flag to choose which store to read, and a `shouldDualWrite` flag to optionally write both. Each entity migrated independently — **dual-write → flip reads to Postgres → remove the Mongo write path and Mongoose model** — and the final backfill ran **Mongo-primary → Prisma-backfill** before the scaffold came out.
-
-```mermaid
-flowchart LR
-    W[Service write] --> D{shouldDualWrite? — historical}
-    D -- yes --> PG[(Postgres via Prisma)]
-    D -- yes --> M[(MongoDB via Mongoose — removed)]
-    D -- no --> PG
-    R[Service read] --> F{READ_FROM_POSTGRES? — historical}
-    F -- true --> PG
-    F -- false --> M
-```
-
-**Definition of done** (from [ADR-0001](ADR-0001-Postgres-Prisma)) — all met by PR #1819: `READ_FROM_POSTGRES` removed (Postgres unconditional), all Mongoose models and Mongo connection code deleted, `mongoose` removed from `apps/backend/package.json`.
+**Historical note:** the migration ran entity by entity behind two flags (`shouldDualWrite` to write both stores, `READ_FROM_POSTGRES` to flip reads), following dual-write, then read-switch, then Mongo-path removal, with a final Mongo-to-Prisma backfill before the scaffold came out. The full mechanics and trade-offs are in [ADR-0001](ADR-0001-Postgres-Prisma).
 
 ## Why relational
 
@@ -36,7 +21,7 @@ As the product grew into multi-tenant clinic data with financial records and cro
 
 ## Schema shape
 
-The Prisma schema is large (70+ models, 50+ enums) covering organizations, companions, appointments, SOAP/vitals/prescriptions, inventory, services/packages, invoices/finance, tasks, forms/documents, and RBAC. The per-subsystem [Backend deep dives](Backend-Overview) walk the models that matter for each area; the schema file itself is canonical.
+The Prisma schema is large and still growing (190+ models, 200+ enums as of 2026-08) covering organizations, companions, appointments, SOAP/vitals/prescriptions, inventory, services/packages, invoices/finance, tasks, forms/documents, and RBAC. Recent additions include the [ActivityPub federation](ActivityPub-Federation) tables (`APActor` and friends, with row-level security), an organization-verification override, breed/age-based husbandry recommendation rules, estimate-to-invoice conversion, and care-reminder opt-out - see [`prisma/migrations/`](https://github.com/YosemiteCrew/Yosemite-Crew/tree/main/packages/database/prisma/migrations) for the running history. The per-subsystem [Backend deep dives](Backend-Overview) walk the models that matter for each area; the schema file itself is canonical.
 
 ## Async work and caching
 

@@ -4,6 +4,8 @@ The automated bars every change must clear before it merges. These run in CI ([C
 
 ## SonarCloud (SonarQube Cloud)
 
+In CI, Sonar runs as the `_sonar` stage inside the single-run `ci.yaml` pipeline (it skips Dependabot PRs); a full type-aware analysis runs nightly via `sonar-cloud-analysis.yml` - see [CI/CD Pipeline](CICD-Pipeline).
+
 Four separate projects, one per app:
 
 - `yosemitecrew_Yosemite-Crew_Backend`
@@ -33,7 +35,7 @@ Sonar findings are fixed **locally before pushing** — never let issues or secu
 
 ## react-doctor (React diagnostics)
 
-React changes run through `react-doctor` — lint, accessibility, bundle-size, and architecture diagnostics — with a **95 gate**. Run it after finishing a feature / before committing React code. It fetches the canonical triage playbook and includes a regression check.
+React changes run through `react-doctor` - lint, accessibility, bundle-size, and architecture diagnostics. In CI, `react-doctor.yml` runs on every PR and posts a sticky summary comment; repo-level exclusions live in `react-doctor.config.json`. Run it locally after finishing a feature / before committing React code - it fetches the canonical triage playbook and includes a regression check.
 
 ## Aikido (SAST + secrets)
 

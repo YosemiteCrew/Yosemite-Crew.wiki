@@ -8,6 +8,7 @@ What we test, at which layer, and the coverage bar. The gate that enforces it is
 |-------|------|-------|------|
 | **Unit / component** | Jest (+ React Testing Library on web) | every workspace | every PR (affected workspaces) |
 | **Web E2E** | Playwright | `apps/frontend/e2e` | frontend-path PRs (public smoke + a11y); the credentialed auth suite runs only on manual dispatch behind the `e2e` environment — see [#1869](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1869) |
+| **Desktop E2E** | Playwright (Electron) | `apps/desktop/tests/e2e` | PRs and pushes to `main`/`dev` (`desktop-e2e.yml`) |
 | **Mobile E2E** | Detox | `apps/mobileAppYC/e2e` | manual / local only (not wired into CI) |
 | **Accessibility** | jest-axe / axe-core | `apps/frontend` | every frontend PR |
 | **Visual regression** | Chromatic (Storybook) | components | on component change |
@@ -36,8 +37,10 @@ Recommended CI order: unit first (fast feedback), then the public web E2E jobs o
 
 ```bash
 # Targeted (preferred during development) - never the full suite by default
-pnpm --filter frontend run test -- --testPathPattern="Availability"
-pnpm --filter mobileAppYC run test -- --testPathPattern="<YourFile>"
+# Note the plural flag: Jest 30 (both apps) renamed --testPathPattern to
+# --testPathPatterns; the singular form now errors.
+pnpm --filter frontend run test -- --testPathPatterns="Availability"
+pnpm --filter mobileAppYC run test -- --testPathPatterns="<YourFile>"
 
 # Web E2E
 pnpm --filter frontend e2e            # headless; also e2e:headed / e2e:ui

@@ -13,7 +13,7 @@ Yosemite Crew handles veterinary health and financial data, so compliance is a f
 
 ## Data protection (GDPR)
 
-- **Controller/processor split is explicit.** For developer-provisioned tenants, the platform is the **processor**; the developer (and the clinic whose data they hold) is the **controller** responsible for the lawful basis and for judging whether the hosting posture meets their obligations. This is written into the developer terms — see [ADR-0004](ADR-0004-Developer-Tenant-Data-Residency).
+- **Controller/processor split is explicit.** For developer-provisioned tenants, the platform is the **processor**; the developer (and the clinic whose data they hold) is the **controller** responsible for the lawful basis and for judging whether the hosting posture meets their obligations. This split is articulated in the proposed [ADR-0004](ADR-0004-Developer-Tenant-Data-Residency) (open PR [#1788](https://github.com/YosemiteCrew/Yosemite-Crew/pull/1788), not yet merged).
 - **Data residency is declared, not implied.** All hosted data currently lives in a single declared region, recorded on each tenant so multi-region is an additive change later. GDPR does not mandate EU-only storage; cross-border transfers rely on adequacy or SCCs where applicable. Self-hosting is the residency escape hatch.
 - **Data portability** is a design goal — one-click full export, no fee, no notice period (see the [Future-Scope Register](Future-Scope-Register), #1666).
 

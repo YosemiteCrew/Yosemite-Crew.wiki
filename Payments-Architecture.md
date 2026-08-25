@@ -42,6 +42,10 @@ The rollout is documented across three implementation guides (backend + Stripe, 
 
 Invoices, subscriptions, expenses, treatment-plan estimates, deposits, and refunds are modeled in Postgres and reconciled against Stripe events. The per-subsystem detail lives in [Backend: Billing, Invoices, Subscriptions](Backend-Billing-Invoices-Subscriptions).
 
+## Hardening since 2026-07
+
+A billing-correctness pass landed across 2026-08: invoices now settle only once Stripe reports the funds actually arrived, zero-decimal currencies are honoured in amount handling, the appointment billing lock is enforced server-side rather than trusted to the client, an approved estimate converts directly into an invoice (PR [#2429](https://github.com/YosemiteCrew/Yosemite-Crew/pull/2429)), superseded Stripe artifacts are expired when billing state changes, and a booking invoice is bound to its Stripe payment intent (PR [#2477](https://github.com/YosemiteCrew/Yosemite-Crew/pull/2477)).
+
 ## Related
 
 - [ADR-0002: Stripe direct charges](ADR-0002-Stripe-Direct-Charges) · [Plans - Payments and Currency](Plans-Payments-and-Currency) · [Backend: Billing](Backend-Billing-Invoices-Subscriptions) · [Payment gateway epic #1659](https://github.com/YosemiteCrew/Yosemite-Crew/issues/1659)

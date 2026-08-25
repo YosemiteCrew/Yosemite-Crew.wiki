@@ -4,7 +4,7 @@ How the web app is tested. General strategy: [Testing Strategy](Testing-Strategy
 
 ## Layout and scale
 
-Jest + React Testing Library. All unit tests live under **`src/app/__tests__/`**, mirroring source paths (`stores/`, `hooks/`, `services/`, `components/`, `pages/`, `ui/`, `lib/`, `features/`, …) — **~850 test files**. Every Zustand store has a sibling test in `__tests__/stores/`.
+Jest 30 (`jest ^30.4.2`) + React Testing Library. The `test` script routes through `scripts/run-jest.mjs`, a thin wrapper that forwards arguments to `pnpm exec jest` (so `pnpm --filter frontend run test -- <args>` passes flags through cleanly); note Jest 30 renamed `--testPathPattern` to `--testPathPatterns`. All unit tests live under **`src/app/__tests__/`**, mirroring source paths (`stores/`, `hooks/`, `services/`, `components/`, `pages/`, `ui/`, `lib/`, `features/`, …) - **~940 test files as of 2026-08**. Every Zustand store (27 store files plus `stores/utils/`) has a sibling test in `__tests__/stores/`. Storybook 10 (`^10.5.7`) hosts the component stories used for Chromatic visual regression.
 
 ## Coverage: a governance mandate
 

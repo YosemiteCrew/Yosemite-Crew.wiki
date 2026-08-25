@@ -4,7 +4,7 @@ How the mobile app is tested. General strategy: [Testing Strategy](Testing-Strat
 
 ## Runner and layout
 
-- **Jest 29 + Testing Library for React Native**, config `jest.config.js` (RN 0.81 preset, `@/` → `src/`, `moduleNameMapper` redirects for Amplify outputs, SVG/image/permissions/maps mocks). `setupFiles: jest.setup-before-env.js`; `setupFilesAfterEnv` includes RN's setup and a ~23 KB `jest.setup.js` of global mocks. `collectCoverage: false` by default (opt-in via `--coverage`), reporters `lcov` + `text-summary`, `maxWorkers: '50%'` (CI `--maxWorkers=2`), `forceExit: true`.
+- **Jest 30 (`^30.4.2`) + Testing Library for React Native**, config `jest.config.js` (RN 0.81 preset, `@/` → `src/`, `moduleNameMapper` redirects for Amplify outputs, SVG/image/permissions/maps mocks). `setupFiles: jest.setup-before-env.js`; `setupFilesAfterEnv` includes RN's setup and a ~23 KB `jest.setup.js` of global mocks. `collectCoverage: false` by default (opt-in via `--coverage`), reporters `lcov` + `text-summary`, `maxWorkers: '50%'` (CI `--maxWorkers=2`), `forceExit: true`. Jest 30 renamed `--testPathPattern` to `--testPathPatterns` (plural) - the singular flag now errors on targeted runs.
 - Tests live in the top-level **`__tests__/`** tree mirroring `src/`: `__tests__/components/{common,forms,tasks}`, `__tests__/features/<feature>/…`, plus `navigation/`, `screens/`, `services/`, `store/`, `hooks/`, `theme/`, `utils/`, `integration/`, `localization/`, `config/`. Shared helpers in `__tests__/setup/` (`testUtils.tsx` with a Redux/SafeArea/Navigation render wrapper, `mockTheme.ts`, `globalMocks.ts`) — that dir is ignored by `testPathIgnorePatterns`.
 
 ## Coverage

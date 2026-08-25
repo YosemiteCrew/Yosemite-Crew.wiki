@@ -4,7 +4,7 @@ Fastest path to a running local environment. For anything not covered here (Husk
 
 ## Prerequisites
 
-- **Git**, **Node.js 20.x** (see `.nvmrc`), and **pnpm** (`pnpm@8.15.6` — never use `npm` or `yarn`).
+- **Git**, **Node.js 22** (`.nvmrc` is authoritative for the exact version), and **pnpm** (`pnpm@8.15.6` - never use `npm` or `yarn`).
 
 ## 1. Fork and clone
 
@@ -56,6 +56,8 @@ pnpm run type-check
 pnpm run test
 pnpm run build
 ```
+
+`pnpm run verify` runs all four in sequence as a single combined check.
 
 See [Engineering Standards](Engineering-Standards) (Definition of Done), [Testing Strategy](Testing-Strategy) (coverage mandate), and [Code Quality Gates](Code-Quality-Gates) (the pre-push Sonar gate) before pushing.
 
